@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlameCraft Kitchen — Pakistani Culinary Studio</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            espresso: {
+              950: '#0d0806',
+              900: '#1a0f0a',
+              800: '#271710',
+            },
+            saffron: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            paprika: {
+              500: '#ef4444',
+              600: '#dc2626',
+            },
+            coriander: {
+              500: '#22c55e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #0d0806;
+      --bg-warm: #1a0f0a;
+      --glass-bg: rgba(24, 14, 10, 0.78);
+      --glass-border: rgba(251, 191, 36, 0.16);
+      --saffron: #f59e0b;
+      --saffron-bright: #fbbf24;
+      --paprika: #ef4444;
+      --amber-warm: #d97706;
+      --coriander: #22c55e;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 18% 15%, #23120b 0%, #0d0806 58%, #070302 100%);
+      color: #fef3c7;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0d0806; }
+    ::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.6); }
+
+    /* Ambient Glow Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .ambient-orb-1 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.72), transparent 70%);
+      top: -12%; left: -8%;
+    }
+    .ambient-orb-2 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.55), transparent 70%);
+      bottom: -15%; right: -10%;
+    }
+
+    #zaiqa-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 20px 44px -12px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 0 rgba(251, 191, 36, 0.12);
+    }
+
+    .glass-nav {
+      background: rgba(16, 9, 6, 0.85);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.16);
+    }
+
+    .text-shimmer {
+      background: linear-gradient(110deg, #fbbf24 0%, #f59e0b 25%, #fff7ed 48%, #ef4444 72%, #fbbf24 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 6s linear infinite;
+    }
+    @keyframes textShimmer { to { background-position: 220% center; } }
+
+    /* Hero Floating Dish Constellation */
+    .hero-float-1 { animation: heroFloat 4.8s ease-in-out infinite; }
+    .hero-float-2 { animation: heroFloat 5.6s ease-in-out infinite 0.8s; }
+    .hero-float-3 { animation: heroFloat 5.1s ease-in-out infinite 1.6s; }
+    .hero-float-4 { animation: heroFloat 6.0s ease-in-out infinite 2.2s; }
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    /* Realistic Dish Card Animations */
+    .dish-stage {
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .dish-stage {
+      transform: translateY(-6px) scale(1.06);
+    }
+
+    .dish-steam {
+      stroke-dasharray: 28;
+      stroke-dashoffset: 28;
+      animation: dishSteam 2.8s ease-in-out infinite;
+    }
+    .dish-steam-2 { animation-delay: 0.9s; }
+    .dish-steam-3 { animation-delay: 1.7s; }
+    @keyframes dishSteam {
+      0% { stroke-dashoffset: 28; opacity: 0; transform: translateY(3px); }
+      40% { opacity: 0.85; }
+      100% { stroke-dashoffset: -28; opacity: 0; transform: translateY(-9px); }
+    }
+
+    .dish-sizzle {
+      animation: sizzlePulse 1.8s ease-in-out infinite;
+    }
+    .dish-sizzle-2 { animation-delay: 0.6s; }
+    @keyframes sizzlePulse {
+      0%, 100% { transform: scale(0.8); opacity: 0.55; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .product-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.25s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251, 191, 36, 0.42);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.85), 0 0 28px rgba(245, 158, 11, 0.16);
+    }
+    .product-card::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -85%;
+      width: 50%;
+      height: 220%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 247, 237, 0.09) 50%, transparent 100%);
+      transform: rotate(25deg);
+      pointer-events: none;
+    }
+    .product-card:hover::after {
+      animation: cardSweep 1.1s ease-out forwards;
+    }
+    @keyframes cardSweep {
+      0% { left: -85%; opacity: 0; }
+      35% { opacity: 1; }
+      100% { left: 155%; opacity: 0; }
+    }
+
+    /* Animated Vector Chef Avatar */
+    .chef-body-breathe { transform-origin: 100px 175px; animation: chefBreathe 3.8s ease-in-out infinite; }
+    @keyframes chefBreathe { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-2.5px) scaleY(1.018); } }
+    .chef-eye-lid { transform-origin: center; animation: chefBlink 4.6s ease-in-out infinite; }
+    @keyframes chefBlink { 0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); } 46%, 94% { transform: scaleY(0.08); } }
+    .chef-head-group { transform-origin: 100px 118px; }
+    .chef-nodding .chef-head-group { animation: chefNod 0.65s ease-in-out; }
+    @keyframes chefNod { 0%, 100% { transform: rotate(0deg); } 35% { transform: rotate(4deg) translateY(3px); } 70% { transform: rotate(-2deg); } }
+    .chef-mouth-open { transform-origin: 100px 103px; transform: scaleY(0.15); opacity: 0; transition: opacity 0.12s ease; }
+    .chef-speaking .chef-mouth-smile { opacity: 0; }
+    .chef-speaking .chef-mouth-open { opacity: 1; animation: lipSync 0.24s ease-in-out infinite alternate; }
+    @keyframes lipSync { 0% { transform: scaleY(0.28) scaleX(0.92); } 50% { transform: scaleY(1.05) scaleX(1.04); } 100% { transform: scaleY(0.55) scaleX(0.96); } }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(8, 4, 3, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-100">
+
+  <!-- Ambient Orbs -->
+  <div class="ambient-orb ambient-orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb-2" aria-hidden="true"></div>
+
+  <!-- Live Canvas Background -->
+  <canvas id="zaiqa-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============================================================
+       1. STICKY GLASSMORPHIC TOP NAVBAR (FreshCart-style layout, FlameCraft theme)
+       ============================================================ -->
+  <nav class="glass-nav sticky top-0 z-40 px-4 sm:px-6 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Left: Brand Logo & Name -->
+      <a href="dashboard.html" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/20 to-red-600/20 border border-amber-400/30 flex items-center justify-center">
+          <svg viewBox="0 0 40 40" class="w-6 h-6" aria-hidden="true">
+            <path d="M9 18 H31 V25 C31 30, 26 33, 20 33 C14 33, 9 30, 9 25 Z" fill="#d97706" stroke="#fbbf24" stroke-width="1.8"/>
+            <path d="M13 13 C11 10, 15 8, 13 5 M20 12 C18 9, 22 7, 20 4 M27 13 C25 10, 29 8, 27 5" fill="none" stroke="#fef3c7" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-amber-50">
+          FlameCraft <span class="text-shimmer">Kitchen</span>
+        </span>
+      </a>
+
+      <!-- Center: Live Search Bar (English / Roman Urdu / Urdu) -->
+      <div class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 max-w-md relative">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400/70 pointer-events-none">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+          </svg>
+        </span>
+        <input id="search-input" type="search"
+          placeholder="Search Pakistani dishes or steps (English / Roman Urdu / اردو)..."
+          class="w-full bg-black/45 border border-amber-500/20 focus:border-amber-400/55 rounded-full pl-10 pr-4 py-2 text-xs sm:text-sm text-amber-50 placeholder-amber-100/45 outline-none transition" />
+      </div>
+
+      <!-- Right: Voice Language (2 options), Favorites, Chef Greeting & Sign Out -->
+      <div class="order-2 lg:order-3 flex flex-wrap items-center gap-2.5">
+        <!-- 2-Option Voice & Language Selector -->
+        <div id="lang-selector" class="flex items-center bg-black/45 rounded-full p-0.5 border border-amber-400/25 text-[11px] font-semibold" role="group" aria-label="Voice Language">
+          <button type="button" data-lang="en" class="lang-btn active px-3 py-1 rounded-full bg-amber-500 text-stone-950 transition cursor-pointer">English</button>
+          <button type="button" data-lang="urScript" class="lang-btn px-3 py-1 rounded-full text-amber-100/75 hover:text-amber-50 transition cursor-pointer">Urdu (اردو)</button>
+        </div>
+
+        <!-- Saved Favorites -->
+        <button id="fav-filter-btn" type="button"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-red-500/20 border border-white/10 text-amber-100 transition cursor-pointer flex items-center gap-1.5">
+          <span class="text-red-400">♥</span>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="fav-count" class="px-1.5 py-0.5 rounded-full bg-red-500/25 text-red-200 text-[10px] font-bold">0</span>
+        </button>
+
+        <!-- Chef Greeting -->
+        <span id="chef-greeting-text" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-200 font-medium">
+          Salam, Chef
+        </span>
+
+        <!-- Sign Out -->
+        <button id="btn-signout" type="button"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-red-500/20 hover:bg-red-500/35 border border-red-400/30 text-red-200 transition cursor-pointer">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-8">
+
+    <!-- 2. FULL-WIDTH HERO BANNER (Matching Screenshot 1 with Warm Espresso & Saffron Palette) -->
+    <section class="glass-panel rounded-3xl p-7 sm:p-10 lg:p-12 relative overflow-hidden bg-gradient-to-br from-[#2b150c]/90 via-[#190d08]/90 to-[#0e0705]/95">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-5">
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-amber-50">
+            Pakistani Flavors,<br />
+            <span class="text-shimmer">Crafted Live</span>
+          </h1>
+          <p class="text-amber-100/75 text-sm sm:text-base max-w-lg leading-relaxed">
+            Sizzling Lahori karahis, saffron dum biryanis, smoky chapli kababs &amp; artisanal chai — with step-by-step English &amp; Urdu voice guidance right in your kitchen.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#dishes-section"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 text-stone-950 shadow-[0_10px_28px_rgba(245,158,11,0.35)] hover:brightness-110 transition">
+              <span>Start Cooking</span>
+              <span>→</span>
+            </a>
+            <button id="hero-voice-btn" type="button"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold bg-white/5 hover:bg-white/10 border border-amber-400/25 text-amber-200 transition cursor-pointer">
+              <span>🔊</span>
+              <span>Hear Chef Welcome</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Floating Realistic Pakistani Culinary Constellation -->
+        <div class="lg:col-span-5 relative h-56 sm:h-68 flex items-center justify-center" aria-hidden="true">
+          <!-- Floating Lahori Chicken Karahi -->
+          <div class="hero-float-1 absolute top-1 left-6 sm:left-10 w-28 h-28 rounded-2xl overflow-hidden border-2 border-amber-400/40 shadow-[0_14px_30px_rgba(0,0,0,0.75)]">
+            <img src="images/lahori-karahi.jpg" alt="Lahori Chicken Karahi" class="w-full h-full object-cover" />
+          </div>
+
+          <!-- Floating Sindhi Mutton Biryani -->
+          <div class="hero-float-2 absolute top-3 right-4 sm:right-8 w-24 h-24 rounded-2xl overflow-hidden border-2 border-red-400/40 shadow-[0_14px_30px_rgba(0,0,0,0.75)]">
+            <img src="images/sindhi-biryani.jpg" alt="Sindhi Mutton Biryani" class="w-full h-full object-cover" />
+          </div>
+
+          <!-- Floating Karak Doodh Patti Chai -->
+          <div class="hero-float-3 absolute bottom-2 left-16 sm:left-24 w-24 h-24 rounded-2xl overflow-hidden border-2 border-amber-400/35 shadow-[0_14px_30px_rgba(0,0,0,0.75)]">
+            <img src="images/karak-chai.jpg" alt="Karak Doodh Patti Chai" class="w-full h-full object-cover" />
+          </div>
+
+          <!-- Floating Shahi Tukray -->
+          <div class="hero-float-4 absolute bottom-4 right-12 sm:right-16 w-20 h-20 rounded-2xl overflow-hidden border-2 border-emerald-400/35 shadow-[0_14px_30px_rgba(0,0,0,0.75)]">
+            <img src="images/shahi-tukray.jpg" alt="Shahi Tukray" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HORIZONTAL CATEGORY FILTER PILLS (Matching Screenshot 1) -->
+    <section class="flex items-center gap-2.5 overflow-x-auto pb-2" aria-label="Dish Categories">
+      <button type="button" data-cat="all" class="cat-pill active flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-600 text-stone-950 shadow-md transition cursor-pointer">
+        🍽️ All Dishes
+      </button>
+      <button type="button" data-cat="karahi" class="cat-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-amber-500/20 text-amber-100/85 transition cursor-pointer">
+        🥘 Karahi &amp; Handi
+      </button>
+      <button type="button" data-cat="biryani" class="cat-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-amber-500/20 text-amber-100/85 transition cursor-pointer">
+        🍚 Biryani &amp; Pulao
+      </button>
+      <button type="button" data-cat="street" class="cat-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-amber-500/20 text-amber-100/85 transition cursor-pointer">
+        🍢 Street Food &amp; Kababs
+      </button>
+      <button type="button" data-cat="slow" class="cat-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-amber-500/20 text-amber-100/85 transition cursor-pointer">
+        🍲 Slow-Cooked Classics
+      </button>
+      <button type="button" data-cat="dessert" class="cat-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-amber-500/20 text-amber-100/85 transition cursor-pointer">
+        ☕ Desserts &amp; Chai
+      </button>
+    </section>
+
+    <!-- 4. "OUR PAKISTANI DISHES" 4-COLUMN PRODUCT-STYLE GRID (Matching Screenshot 2) -->
+    <section id="dishes-section" class="space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-amber-50">
+          Our Pakistani Dishes
+        </h2>
+        <span id="results-count" class="text-xs font-semibold text-amber-200/70">
+          8 dishes
+        </span>
+      </div>
+
+      <div id="recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       5. INTERACTIVE "COOK WITH CHEF" MODAL (Voice + Steps + Timers)
+       ============================================================ -->
+  <div id="cook-modal" class="modal-backdrop fixed inset-0 z-50 hidden overflow-y-auto px-3 sm:px-6 py-6">
+    <div class="max-w-5xl mx-auto glass-panel rounded-3xl border border-amber-400/30 overflow-hidden shadow-2xl my-2">
+
+      <!-- Modal Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-black/45 border-b border-amber-500/20">
+        <div>
+          <span id="modal-category-badge" class="text-[10px] uppercase tracking-[0.18em] text-amber-400 font-bold">
+            Karahi &amp; Handi
+          </span>
+          <h2 id="modal-dish-title" class="font-serif text-2xl sm:text-3xl font-bold text-amber-50">
+            Lahori Chicken Karahi
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <!-- Serving Size Scaler -->
+          <div class="flex items-center gap-1 bg-black/50 rounded-full p-1 border border-amber-500/20" role="group" aria-label="Serving Size">
+            <span class="text-[11px] text-amber-200/70 px-2">Servings:</span>
+            <button type="button" data-scale="1" class="scale-btn active px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500 text-stone-950 cursor-pointer transition">1x</button>
+            <button type="button" data-scale="2" class="scale-btn px-2.5 py-1 rounded-full text-xs font-bold text-amber-100/75 hover:text-amber-50 cursor-pointer transition">2x</button>
+            <button type="button" data-scale="4" class="scale-btn px-2.5 py-1 rounded-full text-xs font-bold text-amber-100/75 hover:text-amber-50 cursor-pointer transition">4x</button>
+          </div>
+
+          <button id="modal-close" type="button" aria-label="Close Cook Mode"
+            class="w-9 h-9 rounded-full bg-red-500/20 hover:bg-red-500/35 text-red-200 flex items-center justify-center text-lg font-bold transition cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6">
+
+        <!-- Left Column: Animated Chef Guide + Prep Checklist -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-2xl bg-black/40 border border-amber-400/25 p-4 space-y-3">
+            <div class="flex items-center gap-3.5">
+              <div id="modal-chef-avatar-box" class="w-24 h-24 flex-shrink-0 rounded-xl bg-amber-500/10 border border-amber-400/20 flex items-center justify-center overflow-hidden"></div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Ustad Tariq • Male Voice Guide</p>
+                  <div class="flex items-center bg-black/50 rounded-full p-0.5 border border-amber-400/25 text-[10px] font-semibold" role="group" aria-label="Modal Voice Language">
+                    <button type="button" data-lang="en" class="lang-btn active px-2 py-0.5 rounded-full bg-amber-500 text-stone-950 transition cursor-pointer">English</button>
+                    <button type="button" data-lang="urScript" class="lang-btn px-2 py-0.5 rounded-full text-amber-100/75 hover:text-amber-50 transition cursor-pointer">Urdu (اردو)</button>
+                  </div>
+                </div>
+                <p id="modal-step-indicator" class="text-xs font-semibold text-amber-300 mt-0.5">Step 1 of 5</p>
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <button id="modal-btn-play" type="button"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-stone-950 hover:brightness-110 transition cursor-pointer">
+                    ▶ Speak Step
+                  </button>
+                  <button id="modal-btn-auto" type="button"
+                    class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 hover:bg-emerald-500/30 transition cursor-pointer">
+                    🔊 Read All Steps
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-xl bg-black/55 border border-amber-500/25 p-3">
+              <p id="modal-chef-subtitle" class="text-xs text-amber-50/90 leading-relaxed">
+                Click "Speak Step" or "Read All Steps" to hear Ustad Tariq guide you in English or Urdu.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-black/35 border border-amber-500/20 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-serif text-lg font-bold text-amber-50">Prep Checklist</h3>
+              <span id="modal-servings-label" class="text-xs text-amber-400 font-semibold">Scaled for 4 servings</span>
+            </div>
+            <ul id="modal-ingredients-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></ul>
+          </div>
+        </div>
+
+        <!-- Right Column: Step-by-Step Method -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-xl font-bold text-amber-50">Step-by-Step Method</h3>
+            <span class="text-xs text-amber-100/60">Click any step to focus &amp; hear</span>
+          </div>
+          <div id="modal-steps-list" class="space-y-3 max-h-[34rem] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT ENGINE
+       ============================================================ -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ----------------------------------------------------------
+         1. 8 AUTHENTIC PAKISTANI DISHES (WITH REALISTIC ANIMATED ART)
+         ---------------------------------------------------------- */
+      const RECIPES = [
+        {
+          id: 'lahori-karahi',
+          title: 'Lahori Chicken Karahi',
+          titleUr: 'لاہوری چکن کڑاہی',
+          category: 'karahi',
+          categoryLabel: 'KARAHI & HANDI',
+          desc: 'Wok-seared chicken simmered with ripe tomatoes, crushed coriander, black pepper & julienned ginger.',
+          descUr: 'تازہ ٹماٹر، کٹا دھنیا، کالی مرچ اور باریک ادرک کے ساتھ تیز آنچ پر بنی لاہوری کڑاہی۔',
+          rating: '4.9',
+          prepTime: '15 min',
+          cookTime: '30 min',
+          baseServings: 4,
+          artType: 'karahi',
+          ingredients: [
+            { qty: 1, unit: 'kg', item: 'Bone-in chicken, curry cut' },
+            { qty: 500, unit: 'g', item: 'Ripe red tomatoes, halved' },
+            { qty: 3, unit: 'tbsp', item: 'Desi ghee or cooking oil' },
+            { qty: 2, unit: 'tbsp', item: 'Fresh ginger-garlic paste' },
+            { qty: 1.5, unit: 'tsp', item: 'Crushed coriander seeds' },
+            { qty: 1, unit: 'tsp', item: 'Freshly cracked black pepper' },
+            { qty: 4, unit: 'pcs', item: 'Slit green chilies & ginger' }
+          ],
+          steps: [
+            {
+              en: 'Heat desi ghee in a heavy iron wok (karahi) over high flame and sear the chicken with salt until golden white.',
+              ur: 'Garam karahi mein desi ghee daal kar tez aanch par chicken aur namak ko sunehri honay tak bhunain.',
+              urScript: 'گرم کڑاہی میں دیسی گھی ڈال کر تیز آنچ پر چکن اور نمک کو سنہری ہونے تک بھونیں۔',
+              timerSec: 360
+            },
+            {
+              en: 'Add ginger-garlic paste and stir-fry for 2 minutes until aromatic.',
+              ur: 'Adrak lehsan ka paste shamil kar ke 2 minute tak bhunain.',
+              urScript: 'ادرک لہسن کا پیسٹ شامل کر کے دو منٹ تک اچھی طرح بھونیں۔',
+              timerSec: 120
+            },
+            {
+              en: 'Place halved tomatoes cut-side down, cover for 5 minutes, then peel and mash into a glossy masala.',
+              ur: 'Adhay katay tamatar rakh kar 5 minute dhak dain, phir chilka utaar kar masala banayain.',
+              urScript: 'آدھے کٹے ٹماٹر رکھ کر پانچ منٹ ڈھک دیں، پھر چھلکا اتار کر مصالحے میں پگھلا لیں۔',
+              timerSec: 300
+            },
+            {
+              en: 'Toss in crushed coriander, chili flakes, and black pepper; bhunofy until oil separates.',
+              ur: 'Kuta dhania, lal mirch aur kali mirch daal kar bhunain jab tak ghee alag ho jaye.',
+              urScript: 'کٹا ہوا دھنیا، لال مرچ اور کالی مرچ ڈال کر بھونیں جب تک گھی الگ ہو جائے۔',
+              timerSec: 240
+            },
+            {
+              en: 'Finish with green chilies, julienned ginger, and coriander leaves. Serve sizzling hot with naan.',
+              ur: 'Hari mirch, adrak aur hara dhania chirak kar naan ke sath pesh karain.',
+              urScript: 'ہری مرچ، ادرک اور ہرا دھنیا چھڑک کر گرما گرم نان کے ساتھ پیش کریں۔',
+              timerSec: 0
+            }
+          ]
+        },
+        {
+          id: 'sindhi-biryani',
+          title: 'Sindhi Mutton Biryani',
+          titleUr: 'سندھی مٹن بریانی',
+          category: 'biryani',
+          categoryLabel: 'BIRYANI & PULAO',
+          desc: 'Layered saffron basmati rice over spicy mutton masala, golden potatoes & tangy dried aloo bukhara.',
+          descUr: 'زعفرانی باسمتی چاول، چٹپٹا مٹن مصالحہ، تلے آلو اور آلو بخارے کی تہہ دار سندھی بریانی۔',
+          rating: '4.9',
+          prepTime: '30 min',
+          cookTime: '55 min',
+          baseServings: 6,
+          artType: 'biryani',
+          ingredients: [
+            { qty: 800, unit: 'g', item: 'Mutton shoulder/leg pieces' },
+            { qty: 600, unit: 'g', item: 'Aged basmati rice, soaked 30 min' },
+            { qty: 250, unit: 'g', item: 'Thick yogurt, whisked' },
+            { qty: 3, unit: 'pcs', item: 'Potatoes, quartered & fried' },
+            { qty: 8, unit: 'pcs', item: 'Dried aloo bukhara (plums)' },
+            { qty: 4, unit: 'pcs', item: 'Green cardamom & saffron strands' }
+          ],
+          steps: [
+            {
+              en: 'Fry sliced onions in ghee until crisp golden, then add mutton, ginger-garlic, and whole spices.',
+              ur: 'Ghee mein pyaaz fry karain, phir mutton, adrak lehsan aur garam masala shamil karain.',
+              urScript: 'گھی میں پیاز سنہری فرائی کریں، پھر مٹن، ادرک لہسن اور گرم مصالحہ شامل کریں۔',
+              timerSec: 420
+            },
+            {
+              en: 'Stir in tomatoes, yogurt, chili, and aloo bukhara. Simmer covered until mutton is tender.',
+              ur: 'Tamatar, dahi, mirch aur aloo bukhara daal kar dhimi aanch par pakayain.',
+              urScript: 'ٹماٹر، دہی، مرچ اور آلو بخارہ ڈال کر دھیمی آنچ پر پکائیں۔',
+              timerSec: 1200
+            },
+            {
+              en: 'Fold in golden fried potatoes, mint, and green chilies into the Sindhi korma base.',
+              ur: 'Talay huay aalu, podina aur hari mirch korma mein shamil karain.',
+              urScript: 'تلے ہوئے آلو، پودینہ اور ہری مرچ قورمے میں شامل کریں۔',
+              timerSec: 0
+            },
+            {
+              en: 'Parboil basmati rice to 75% doneness, layer over mutton, drizzle saffron milk & steam on dum 15 minutes.',
+              ur: 'Chawal 75% ubaal kar teh lagayain, zaafran daalain aur 15 minute dum dain.',
+              urScript: 'چاول ابال کر تہہ لگائیں، زعفران ڈالیں اور پندرہ منٹ ہلکا دم دیں۔',
+              timerSec: 900
+            }
+          ]
+        },
+        {
+          id: 'chapli-kabab',
+          title: 'Peshawari Chapli Kabab',
+          titleUr: 'پشاوری چپلی کباب',
+          category: 'street',
+          categoryLabel: 'STREET FOOD & KABABS',
+          desc: 'Crispy tawa-seared beef mince patties bursting with crushed anardana, coriander & tomato slice.',
+          descUr: 'کٹا اناردانہ، دھنیا اور ٹماٹر کے ساتھ گرم توے پر تلے ہوئے اصل پشاوری چپلی کباب۔',
+          rating: '4.8',
+          prepTime: '25 min',
+          cookTime: '15 min',
+          baseServings: 4,
+          artType: 'kabab',
+          ingredients: [
+            { qty: 750, unit: 'g', item: 'Coarse beef mince (80/20)' },
+            { qty: 2, unit: 'tbsp', item: 'Crushed anardana (pomegranate seeds)' },
+            { qty: 2, unit: 'tbsp', item: 'Coarsely crushed coriander & cumin' },
+            { qty: 3, unit: 'tbsp', item: 'Makki ka atta (cornmeal) & 1 egg' },
+            { qty: 2, unit: 'pcs', item: 'Firm tomato slices for pressing' }
+          ],
+          steps: [
+            {
+              en: 'Knead beef mince with squeezed onions, ginger-garlic, anardana, coriander, and green chilies for 5 minutes.',
+              ur: 'Qeema mein pyaaz, adrak lehsan, anardana, dhania aur hari mirch daal kar goondhain.',
+              urScript: 'قیمے میں پیاز، ادرک لہسن، اناردانہ، دھنیا اور ہری مرچ ڈال کر پانچ منٹ گوندھیں۔',
+              timerSec: 300
+            },
+            {
+              en: 'Mix in cornmeal and beaten egg, flatten into wide patties, and press a tomato slice into each center.',
+              ur: 'Makki ka atta aur anda mila kar chaptay kabab banayain aur tamatar ka slice dabayain.',
+              urScript: 'مکئی کا آٹا اور انڈا ملا کر چپٹے کباب بنائیں اور ٹماٹر کا سلائس دبائیں۔',
+              timerSec: 0
+            },
+            {
+              en: 'Shallow-fry in hot ghee on a heavy tawa for 4 minutes per side until charred crust forms.',
+              ur: 'Garam taway par ghee mein dono taraf se 4-4 minute fry karain.',
+              urScript: 'گرم توے پر گھی میں دونوں طرف سے چار چار منٹ فرائی کریں۔',
+              timerSec: 240
+            }
+          ]
+        },
+        {
+          id: 'beef-nihari',
+          title: 'Slow-Cooked Beef Nihari',
+          titleUr: 'بیف نہاری',
+          category: 'slow',
+          categoryLabel: 'SLOW-COOKED CLASSICS',
+          desc: 'Velvety bone-marrow gravy thickened with roasted atta, fennel, dry ginger & crowned with tarri.',
+          descUr: 'بھنے آٹے، سونف اور نلی کے گودے سے بنی ریشمی بیف نہاری، اوپر لال تری کے ساتھ۔',
+          rating: '4.9',
+          prepTime: '20 min',
+          cookTime: '2h 30m',
+          baseServings: 6,
+          artType: 'nihari',
+          ingredients: [
+            { qty: 1.2, unit: 'kg', item: 'Beef shank (bong) & marrow bones' },
+            { qty: 4, unit: 'tbsp', item: 'Desi ghee' },
+            { qty: 3, unit: 'tbsp', item: 'Roasted whole wheat flour (atta)' },
+            { qty: 2, unit: 'tbsp', item: 'Nihari spice blend' },
+            { qty: 1, unit: 'bunch', item: 'Ginger juliennes, lemon & chilies' }
+          ],
+          steps: [
+            {
+              en: 'Sear beef shank and marrow bones in ghee with ginger-garlic paste until deeply browned.',
+              ur: 'Ghee mein bong ka gosht aur nalli ko adrak lehsan ke sath brown karain.',
+              urScript: 'گھی میں بونگ کا گوشت اور نلی کو ادرک لہسن کے ساتھ گہرا براؤن ہونے تک بھونیں۔',
+              timerSec: 420
+            },
+            {
+              en: 'Add Nihari masala, cover with water, and slow-simmer on low heat for 2 hours until tender.',
+              ur: 'Nihari masala aur pani daal kar dhimi aanch par 2 ghantay pakayain.',
+              urScript: 'نہاری مصالحہ اور پانی ڈال کر دھیمی آنچ پر دو گھنٹے پکائیں۔',
+              timerSec: 1800
+            },
+            {
+              en: 'Skim the red tarri, whisk in roasted atta slurry, simmer 10 minutes, and garnish with ginger & lemon.',
+              ur: 'Tarri alag kar ke aatay ka ghol milayain, 10 minute pakayain aur adrak leemu se sajayain.',
+              urScript: 'تری الگ کر کے آٹے کا گھول ملائیں، دس منٹ پکائیں اور ادرک لیموں سے سجائیں۔',
+              timerSec: 600
+            }
+          ]
+        },
+        {
+          id: 'dal-makhani',
+          title: 'Smoky Dal Makhani',
+          titleUr: 'سموکی دال ماکھنی',
+          category: 'karahi',
+          categoryLabel: 'KARAHI & HANDI',
+          desc: 'Slow-simmered black urad lentils finished with butter, cream & live coal dhungar smoke.',
+          descUr: 'مکھن، کریم اور کوئلے کے دھنگار سے مہکتی ہوئی کالی ماش کی دال ماکھنی۔',
+          rating: '4.7',
+          prepTime: '20 min',
+          cookTime: '1h 15m',
+          baseServings: 4,
+          artType: 'dal',
+          ingredients: [
+            { qty: 250, unit: 'g', item: 'Whole black urad lentils' },
+            { qty: 200, unit: 'g', item: 'Fresh tomato puree' },
+            { qty: 60, unit: 'g', item: 'Salted butter & 2 tbsp ghee' },
+            { qty: 80, unit: 'ml', item: 'Heavy cream' },
+            { qty: 1, unit: 'pc', item: 'Live charcoal for dhungar' }
+          ],
+          steps: [
+            {
+              en: 'Simmer soaked black urad lentils with cardamom and salt until creamy and soft.',
+              ur: 'Kaali maash ki dal ko ilaichi aur namak ke sath naram honay tak ubalain.',
+              urScript: 'کالی ماش کی دال کو الائچی اور نمک کے ساتھ نرم ہونے تک ابالیں۔',
+              timerSec: 900
+            },
+            {
+              en: 'Saute ginger-garlic, Kashmiri chili, and tomato puree in butter, combine with lentils & simmer 25 minutes.',
+              ur: 'Makhan mein tamatar masala bhun kar dal mein milayain aur 25 minute pakayain.',
+              urScript: 'مکھن میں ٹماٹر مصالحہ بھون کر دال میں ملائیں اور پچیس منٹ پکائیں۔',
+              timerSec: 1500
+            },
+            {
+              en: 'Swirl in heavy cream and infuse with live charcoal dhungar smoke for 3 minutes.',
+              ur: 'Cream milayain aur koylay ka 3 minute dhungar dain.',
+              urScript: 'کریم ملائیں اور جلتے کوئلے کا تین منٹ دھنگار دیں۔',
+              timerSec: 180
+            }
+          ]
+        },
+        {
+          id: 'balochi-sajji',
+          title: 'Balochi Chicken Sajji',
+          titleUr: 'بلوچی چکن سجی',
+          category: 'biryani',
+          categoryLabel: 'BIRYANI & PULAO',
+          desc: 'Whole flame-roasted spice-rubbed chicken served over fragrant cardamom-ghee yakhni pulao.',
+          descUr: 'چٹپٹے سجی مصالحے میں لپٹی روسٹڈ چکن، الائچی والی یخنی پلاؤ کے ساتھ۔',
+          rating: '4.8',
+          prepTime: '25 min',
+          cookTime: '50 min',
+          baseServings: 4,
+          artType: 'sajji',
+          ingredients: [
+            { qty: 1.2, unit: 'kg', item: 'Whole chicken, scored deeply' },
+            { qty: 400, unit: 'g', item: 'Basmati rice for yakhni pulao' },
+            { qty: 3, unit: 'tbsp', item: 'Lemon juice & yogurt' },
+            { qty: 2, unit: 'tbsp', item: 'Sajji masala (amchoor, cumin)' }
+          ],
+          steps: [
+            {
+              en: 'Rub whole chicken with lemon juice, salt, ginger-garlic, and yogurt; marinate 30 minutes.',
+              ur: 'Chicken par leemu, namak, adrak lehsan aur dahi laga kar marinate karain.',
+              urScript: 'چکن پر لیموں، نمک، ادرک لہسن اور دہی لگا کر تیس منٹ میرینیٹ کریں۔',
+              timerSec: 300
+            },
+            {
+              en: 'Roast at 200°C for 40 minutes until golden, cook yakhni rice, and dust hot sajji with tangy masala.',
+              ur: '200°C par roast karain, yakhni pulao pakayain aur Sajji masala chirak kar pesh karain.',
+              urScript: 'دو سو ڈگری پر روسٹ کریں، یخنی پلاؤ پکائیں اور سجی مصالحہ چھڑک کر پیش کریں۔',
+              timerSec: 900
+            }
+          ]
+        },
+        {
+          id: 'shahi-tukray',
+          title: 'Shahi Tukray',
+          titleUr: 'شاہی ٹکڑے',
+          category: 'dessert',
+          categoryLabel: 'DESSERTS & CHAI',
+          desc: 'Crispy desi-ghee fried bread triangles soaked in saffron-cardamom rabri & pistachios.',
+          descUr: 'دیسی گھی میں تلی کرسپی بریڈ، زعفرانی ربڑی اور پستہ بادام کے ساتھ شاہی میٹھا۔',
+          rating: '4.9',
+          prepTime: '15 min',
+          cookTime: '25 min',
+          baseServings: 4,
+          artType: 'shahi',
+          ingredients: [
+            { qty: 6, unit: 'slices', item: 'Thick bread triangles' },
+            { qty: 500, unit: 'ml', item: 'Full-fat milk for rabri' },
+            { qty: 4, unit: 'tbsp', item: 'Pure desi ghee' },
+            { qty: 100, unit: 'g', item: 'Sugar & saffron threads' }
+          ],
+          steps: [
+            {
+              en: 'Simmer milk with sugar, crushed cardamom, and saffron for 15 minutes until thick rabri forms.',
+              ur: 'Doodh mein cheeni, ilaichi aur zaafran daal kar 15 minute garhi rabri banayain.',
+              urScript: 'دودھ میں چینی، الائچی اور زعفران ڈال کر پندرہ منٹ گاڑھی ربڑی بنائیں۔',
+              timerSec: 900
+            },
+            {
+              en: 'Fry bread triangles in desi ghee until golden crisp, pour warm saffron rabri & garnish with pistachios.',
+              ur: 'Bread ko ghee mein fry kar ke zaafrani rabri aur pista badam se sajayain.',
+              urScript: 'بریڈ کو گھی میں فرائی کر کے زعفرانی ربڑی اور پستہ بادام سے سجائیں۔',
+              timerSec: 180
+            }
+          ]
+        },
+        {
+          id: 'karak-chai',
+          title: 'Karak Doodh Patti Chai',
+          titleUr: 'کڑک دودھ پتی چائے',
+          category: 'dessert',
+          categoryLabel: 'DESSERTS & CHAI',
+          desc: 'Strong tea leaves simmered directly in creamy reduced milk with crushed green cardamom.',
+          descUr: 'خالص دودھ اور سبز الائچی میں پکی ہوئی خوشبودار کڑک دودھ پتی چائے۔',
+          rating: '4.9',
+          prepTime: '3 min',
+          cookTime: '10 min',
+          baseServings: 2,
+          artType: 'chai',
+          ingredients: [
+            { qty: 400, unit: 'ml', item: 'Whole full-cream milk' },
+            { qty: 2.5, unit: 'tsp', item: 'Strong black tea leaves' },
+            { qty: 3, unit: 'pcs', item: 'Crushed green cardamom pods' },
+            { qty: 2, unit: 'tsp', item: 'Raw cane sugar' }
+          ],
+          steps: [
+            {
+              en: 'Bring full-cream milk and crushed green cardamom to a gentle boil.',
+              ur: 'Doodh aur kuti sabz ilaichi ko halka ubaal aanay dain.',
+              urScript: 'دودھ اور کٹی سبز الائچی کو ہلکا ابال آنے دیں۔',
+              timerSec: 180
+            },
+            {
+              en: 'Add tea leaves and sugar; simmer 5 minutes while aerating, then strain into warm clay cups.',
+              ur: 'Patti aur cheeni daal kar 5 minute phenttay huay pakayain aur matka cup mein chaan lain.',
+              urScript: 'پتی اور چینی ڈال کر پانچ منٹ پھینٹتے ہوئے پکائیں اور مٹکا کپ میں چھان لیں۔',
+              timerSec: 300
+            }
+          ]
+        },
+        {
+          id: 'shahi-haleem',
+          title: 'Shahi Chicken Haleem',
+          titleUr: 'شاہی چکن حلیم',
+          category: 'slow',
+          categoryLabel: 'SLOW-COOKED CLASSICS',
+          desc: 'Silky slow-beaten wheat, four lentils & shredded chicken topped with crispy birista, ginger & lemon.',
+          descUr: 'گندم، چار دالوں اور ریشہ دار چکن سے بنی شاہی حلیم، تلی پیاز، ادرک اور لیموں کے ساتھ۔',
+          rating: '4.9',
+          prepTime: '30 min',
+          cookTime: '1h 45m',
+          baseServings: 6,
+          artType: 'haleem',
+          ingredients: [
+            { qty: 500, unit: 'g', item: 'Boneless chicken breast & thigh' },
+            { qty: 200, unit: 'g', item: 'Cracked wheat (daliya) & 4 mixed lentils' },
+            { qty: 4, unit: 'tbsp', item: 'Desi ghee & crispy fried onions' },
+            { qty: 2, unit: 'tbsp', item: 'Haleem spice blend & ginger-garlic' }
+          ],
+          steps: [
+            {
+              en: 'Boil soaked wheat and lentils with turmeric until completely soft, then blend into a velvety base.',
+              ur: 'Bheegi hui gandum aur daalain haldi ke sath naram ubaal kar ghot lain.',
+              urScript: 'بھیگی ہوئی گندم اور دالیں ہلدی کے ساتھ نرم ابال کر اچھی طرح گھوٹ لیں۔',
+              timerSec: 900
+            },
+            {
+              en: 'Cook chicken with haleem masala, shred finely, fold into lentils & simmer 20 minutes while beating.',
+              ur: 'Chicken ko masala mein paka kar resha karain, dal mein milayain aur 20 minute ghotain.',
+              urScript: 'چکن کو مصالحے میں پکا کر ریشہ کریں، دال میں ملائیں اور بیس منٹ گھوٹیں۔',
+              timerSec: 1200
+            },
+            {
+              en: 'Finish with sizzling desi ghee tarka, crispy onions, green chilies, ginger & lemon.',
+              ur: 'Upar desi ghee ka tarka, tali pyaaz, adrak aur leemu daal kar pesh karain.',
+              urScript: 'اوپر دیسی گھی کا تڑکا، تلی پیاز، ادرک اور لیموں ڈال کر پیش کریں۔',
+              timerSec: 0
+            }
+          ]
+        },
+        {
+          id: 'peshawari-rosh',
+          title: 'Peshawari Namkeen Rosh',
+          titleUr: 'پشاوری نمکین روش',
+          category: 'slow',
+          categoryLabel: 'SLOW-COOKED CLASSICS',
+          desc: 'Pashtun slow-braised mutton with whole potatoes, cracked black pepper, garlic bulbs & natural fat.',
+          descUr: 'بغیر مصالحوں کے صرف کالی مرچ، آلو اور ثابت لہسن میں دم پر پکا ہوا پشاوری نمکین روش۔',
+          rating: '4.9',
+          prepTime: '15 min',
+          cookTime: '2h 15m',
+          baseServings: 5,
+          artType: 'nihari',
+          ingredients: [
+            { qty: 1, unit: 'kg', item: 'Fatty mutton chops & leg cuts' },
+            { qty: 3, unit: 'pcs', item: 'Whole peeled potatoes & 2 garlic bulbs' },
+            { qty: 1.5, unit: 'tsp', item: 'Coarse black pepper & rock salt' },
+            { qty: 3, unit: 'pcs', item: 'Whole green chilies & ginger slices' }
+          ],
+          steps: [
+            {
+              en: 'Layer mutton fat, meat, whole potatoes, and garlic bulbs in a heavy pot with salt and black pepper.',
+              ur: 'Degchi mein gosht, sabit aalu, lehsan, namak aur kali mirch ki teh lagayain.',
+              urScript: 'دیگچی میں گوشت، ثابت آلو، لہسن، نمک اور کالی مرچ کی تہہ لگائیں۔',
+              timerSec: 0
+            },
+            {
+              en: 'Seal the lid tightly with dough and slow-cook on very low dum for 2 hours in its own juices.',
+              ur: 'Dhakkan ko aatay se band kar ke 2 ghantay bilkul halki aanch par dum par pakayain.',
+              urScript: 'ڈھکن کو آٹے سے بند کر کے دو گھنٹے بالکل ہلکی آنچ پر دم پر پکائیں۔',
+              timerSec: 1800
+            }
+          ]
+        },
+        {
+          id: 'mutton-kunna',
+          title: 'Chinioti Mutton Kunna',
+          titleUr: 'چنیوٹی مٹن کنا',
+          category: 'slow',
+          categoryLabel: 'SLOW-COOKED CLASSICS',
+          desc: 'Earthenware-pot Chinioti mutton simmered with black cumin (kala zeera) & roasted flour gravy.',
+          descUr: 'مٹی کی ہانڈی میں کالا زیرہ اور بھنے آٹے کے ساتھ پکا ہوا مشہور چنیوٹی مٹن کنا۔',
+          rating: '4.8',
+          prepTime: '20 min',
+          cookTime: '1h 50m',
+          baseServings: 5,
+          artType: 'nihari',
+          ingredients: [
+            { qty: 1, unit: 'kg', item: 'Mutton shanks (machli)' },
+            { qty: 4, unit: 'tbsp', item: 'Desi ghee & 2 tbsp roasted atta' },
+            { qty: 1, unit: 'tbsp', item: 'Kala zeera (black cumin) & fennel' }
+          ],
+          steps: [
+            {
+              en: 'Brown mutton shanks in desi ghee with onions, ginger-garlic, and Chinioti spices inside a clay handi.',
+              ur: 'Mitti ki handi mein desi ghee, pyaaz aur masalon ke sath mutton ko bhunain.',
+              urScript: 'مٹی کی ہانڈی میں دیسی گھی، پیاز اور مصالحوں کے ساتھ مٹن کو بھونیں۔',
+              timerSec: 420
+            },
+            {
+              en: 'Simmer 90 minutes until tender, then thicken with roasted atta slurry and kala zeera.',
+              ur: '90 minute pakayain jab tak gosht gal jaye, phir aatay ka ghol aur kala zeera shamil karain.',
+              urScript: 'نوے منٹ پکائیں جب تک گوشت گل جائے، پھر آٹے کا گھول اور کالا زیرہ شامل کریں۔',
+              timerSec: 900
+            }
+          ]
+        },
+        {
+          id: 'lahori-chargha',
+          title: 'Lahori Chargha',
+          titleUr: 'لاہوری چرغہ',
+          category: 'street',
+          categoryLabel: 'STREET FOOD & KABABS',
+          desc: 'Whole spiced yogurt-marinated chicken steamed until juicy then flash-fried golden & dusted with chaat masala.',
+          descUr: 'دہی اور مصالحوں میں میرینیٹ کر کے بھاپ میں پکا اور گولڈن فرائی کیا ہوا مشہور لاہوری چرغہ۔',
+          rating: '4.9',
+          prepTime: '30 min',
+          cookTime: '40 min',
+          baseServings: 4,
+          artType: 'sajji',
+          ingredients: [
+            { qty: 1.3, unit: 'kg', item: 'Whole chicken with deep cuts' },
+            { qty: 150, unit: 'g', item: 'Thick yogurt, lemon & ginger-garlic' },
+            { qty: 2, unit: 'tbsp', item: 'Chargha masala & chaat masala' }
+          ],
+          steps: [
+            {
+              en: 'Marinate scored whole chicken in spiced yogurt, vinegar, and turmeric for 4 hours, then steam 25 minutes.',
+              ur: 'Chicken par masalay aur dahi laga kar 4 ghantay rakhain, phir 25 minute steam karain.',
+              urScript: 'چکن پر مصالحے اور دہی لگا کر چار گھنٹے رکھیں، پھر پچیس منٹ سٹیم کریں۔',
+              timerSec: 1500
+            },
+            {
+              en: 'Deep-fry the steamed chicken for 5 minutes until crisp golden and serve with chaat masala & imli chutney.',
+              ur: 'Steamed chicken ko 5 minute crispy fry karain aur chaat masala aur imli chutney ke sath pesh karain.',
+              urScript: 'سٹیم چکن کو پانچ منٹ کرسپی فرائی کریں اور چاٹ مصالحہ اور املی چٹنی کے ساتھ پیش کریں۔',
+              timerSec: 300
+            }
+          ]
+        },
+        {
+          id: 'seekh-kabab',
+          title: 'Charcoal Seekh Kabab',
+          titleUr: 'کوئلہ سیخ کباب',
+          category: 'street',
+          categoryLabel: 'STREET FOOD & KABABS',
+          desc: 'Smoky hand-skewered beef & mutton mince grilled over live coals with mint raita & garlic naan.',
+          descUr: 'دہکتے کوئلوں پر سکے ہوئے جوسی اور خوشبودار سیخ کباب، پودینے کے رائتے کے ساتھ۔',
+          rating: '4.8',
+          prepTime: '25 min',
+          cookTime: '15 min',
+          baseServings: 4,
+          artType: 'seekh',
+          ingredients: [
+            { qty: 700, unit: 'g', item: 'Fine beef/mutton mince' },
+            { qty: 2, unit: 'tbsp', item: 'Roasted gram flour (besan) & coriander' },
+            { qty: 3, unit: 'pcs', item: 'Green chilies, mint & ginger-garlic' }
+          ],
+          steps: [
+            {
+              en: 'Mix fine mince with squeezed onion, green chilies, roasted cumin, and besan; chill 30 minutes.',
+              ur: 'Qeema mein pyaaz, hari mirch, bhuna zeera aur besan mila kar 30 minute thanda karain.',
+              urScript: 'قیمے میں پیاز، ہری مرچ، بھنا زیرہ اور بیسن ملا کر تیس منٹ ٹھنڈا کریں۔',
+              timerSec: 300
+            },
+            {
+              en: 'Thread onto metal skewers and grill over glowing charcoal while basting with melted butter.',
+              ur: 'Seekhon par laga kar jaltay koylon par makhan lagatay huay grill karain.',
+              urScript: 'سیخوں پر لگا کر جلتے کوئلوں پر مکھن لگاتے ہوئے گرل کریں۔',
+              timerSec: 480
+            }
+          ]
+        },
+        {
+          id: 'chicken-tikka-boti',
+          title: 'Tandoori Tikka Boti',
+          titleUr: 'تندوری تکہ بوٹی',
+          category: 'street',
+          categoryLabel: 'STREET FOOD & KABABS',
+          desc: 'Char-kissed boneless chicken cubes marinated in hung yogurt, Kashmiri chili & warm tandoori spices.',
+          descUr: 'دہی اور کشمیری مرچ میں میرینیٹ کی ہوئی چٹپٹی تندوری چکن تکہ بوٹی۔',
+          rating: '4.8',
+          prepTime: '20 min',
+          cookTime: '18 min',
+          baseServings: 4,
+          artType: 'seekh',
+          ingredients: [
+            { qty: 750, unit: 'g', item: 'Boneless chicken thigh cubes' },
+            { qty: 120, unit: 'g', item: 'Hung yogurt & lemon juice' },
+            { qty: 2, unit: 'tbsp', item: 'Tikka masala & mustard oil' }
+          ],
+          steps: [
+            {
+              en: 'Coat chicken cubes in hung yogurt, mustard oil, ginger-garlic, and tikka spices; rest 2 hours.',
+              ur: 'Chicken boti par dahi, sarson ka tail aur tikka masala laga kar 2 ghantay rakhain.',
+              urScript: 'چکن بوٹی پر دہی، سرسوں کا تیل اور تکہ مصالحہ لگا کر دو گھنٹے رکھیں۔',
+              timerSec: 0
+            },
+            {
+              en: 'Grill on high heat for 12 minutes, turning until charred edges form, and squeeze fresh lemon.',
+              ur: 'Tez aanch par 12 minute grill karain aur upar taza leemu nichor kar pesh karain.',
+              urScript: 'تیز آنچ پر بارہ منٹ گرل کریں اور اوپر تازہ لیموں نچوڑ کر پیش کریں۔',
+              timerSec: 720
+            }
+          ]
+        },
+        {
+          id: 'karachi-bun-kabab',
+          title: 'Karachi Street Bun Kabab',
+          titleUr: 'کراچی بن کباب',
+          category: 'street',
+          categoryLabel: 'STREET FOOD & KABABS',
+          desc: 'Iconic Karachi street burger with spiced shami patty, fluffy egg coating, onion rings & green chutney.',
+          descUr: 'انڈے میں تلے شامی کباب، ہری چٹنی اور پیاز کے لچھوں والا مشہور کراچی بن کباب۔',
+          rating: '4.8',
+          prepTime: '20 min',
+          cookTime: '15 min',
+          baseServings: 4,
+          artType: 'bunkabab',
+          ingredients: [
+            { qty: 4, unit: 'pcs', item: 'Soft burger buns & 4 shami patties' },
+            { qty: 2, unit: 'pcs', item: 'Beaten eggs for dipping' },
+            { qty: 4, unit: 'tbsp', item: 'Green mint-imli chutney & onion rings' }
+          ],
+          steps: [
+            {
+              en: 'Dip spiced lentil-beef patties in beaten egg and sear on a buttered tawa until golden.',
+              ur: 'Shami kabab ko phaintay huay anday mein dubo kar taway par sunehri fry karain.',
+              urScript: 'شامی کباب کو پھینٹے ہوئے انڈے میں ڈبو کر توے پر سنہری فرائی کریں۔',
+              timerSec: 240
+            },
+            {
+              en: 'Toast buns on the tawa, layer with green chutney, sizzling patty, and crisp onion rings.',
+              ur: 'Bun ko taway par sekain, hari chutney, kabab aur pyaaz rakh kar garma garam pesh karain.',
+              urScript: 'بن کو توے پر سینکیں، ہری چٹنی، کباب اور پیاز رکھ کر گرما گرم پیش کریں۔',
+              timerSec: 0
+            }
+          ]
+        },
+        {
+          id: 'sarson-saag',
+          title: 'Sarson ka Saag & Makki Roti',
+          titleUr: 'سرسوں کا ساگ اور مکئی کی روٹی',
+          category: 'karahi',
+          categoryLabel: 'KARAHI & HANDI',
+          desc: 'Punjabi winter classic of slow-simmered mustard greens topped with white butter & golden cornmeal roti.',
+          descUr: 'دیسی مکھن کے تڑکے والا پنجابی سرسوں کا ساگ اور گرم مکئی کی روٹی۔',
+          rating: '4.9',
+          prepTime: '25 min',
+          cookTime: '1h 10m',
+          baseServings: 4,
+          artType: 'saag',
+          ingredients: [
+            { qty: 750, unit: 'g', item: 'Fresh mustard greens (sarson) & spinach' },
+            { qty: 60, unit: 'g', item: 'White butter (makhan) & garlic tarka' },
+            { qty: 250, unit: 'g', item: 'Makki ka atta (cornmeal) for rotis' }
+          ],
+          steps: [
+            {
+              en: 'Simmer chopped sarson, palak, green chilies, and ginger until tender, then mash with cornmeal.',
+              ur: 'Sarson, palak aur hari mirch ko naram ubaal kar makki ke aatay ke sath ghot lain.',
+              urScript: 'سرسوں، پالک اور ہری مرچ کو نرم ابال کر مکئی کے آٹے کے ساتھ گھوٹ لیں۔',
+              timerSec: 900
+            },
+            {
+              en: 'Pour sizzling garlic-desi ghee tarka over the saag, top with white butter & serve with hot makki roti.',
+              ur: 'Lehsan aur desi ghee ka tarka lagayain, makhan rakhain aur makki ki roti ke sath khayain.',
+              urScript: 'لہسن اور دیسی گھی کا تڑکا لگائیں، مکھن رکھیں اور مکئی کی روٹی کے ساتھ پیش کریں۔',
+              timerSec: 180
+            }
+          ]
+        },
+        {
+          id: 'kabuli-pulao',
+          title: 'Peshawari Kabuli Pulao',
+          titleUr: 'پشاوری کابلی پلاؤ',
+          category: 'biryani',
+          categoryLabel: 'BIRYANI & PULAO',
+          desc: 'Aromatic yakhni basmati rice crowned with caramelized julienned carrots, sweet raisins & tender lamb.',
+          descUr: 'میٹھے کشمش، گاجر اور یخنی میں پکے چاولوں والا شاہی پشاوری کابلی پلاؤ۔',
+          rating: '4.9',
+          prepTime: '25 min',
+          cookTime: '55 min',
+          baseServings: 5,
+          artType: 'pulao',
+          ingredients: [
+            { qty: 700, unit: 'g', item: 'Mutton/lamb shoulder & bone stock' },
+            { qty: 500, unit: 'g', item: 'Long-grain sella basmati rice' },
+            { qty: 2, unit: 'pcs', item: 'Julienned carrots & 60g sweet raisins' }
+          ],
+          steps: [
+            {
+              en: 'Prepare rich mutton yakhni with caramelized onions, cumin, and cardamom until meat is tender.',
+              ur: 'Mutton ki khushbudar yakhni zeera aur ilaichi ke sath tayyar karain.',
+              urScript: 'مٹن کی خوشبودار یخنی زیرہ اور الائچی کے ساتھ تیار کریں۔',
+              timerSec: 900
+            },
+            {
+              en: 'Cook rice in yakhni, top with caramelized carrots and raisins, and steam on dum for 15 minutes.',
+              ur: 'Chawal yakhni mein pakayain, upar meethi gajar aur kishmish daal kar 15 minute dum dain.',
+              urScript: 'چاول یخنی میں پکائیں، اوپر میٹھی گاجر اور کشمش ڈال کر پندرہ منٹ دم دیں۔',
+              timerSec: 900
+            }
+          ]
+        },
+        {
+          id: 'aloo-gosht',
+          title: 'Lahori Aloo Gosht',
+          titleUr: 'لاہوری آلو گوشت',
+          category: 'karahi',
+          categoryLabel: 'KARAHI & HANDI',
+          desc: 'Soul-warming home-style mutton & potato shorba infused with whole spices, browned onions & coriander.',
+          descUr: 'بھنی پیاز، گرم مصالحے اور نرم آلو مٹن کے شوربے والی گھر جیسی لاہوری آلو گوشت۔',
+          rating: '4.7',
+          prepTime: '15 min',
+          cookTime: '50 min',
+          baseServings: 4,
+          artType: 'karahi',
+          ingredients: [
+            { qty: 700, unit: 'g', item: 'Bone-in mutton & 3 quartered potatoes' },
+            { qty: 200, unit: 'g', item: 'Yogurt & browned onions' },
+            { qty: 1, unit: 'tbsp', item: 'Garam masala & fresh coriander' }
+          ],
+          steps: [
+            {
+              en: 'Bhunofy mutton with ginger-garlic, browned onion-yogurt paste, and spices until oil separates.',
+              ur: 'Mutton ko adrak lehsan aur tali pyaaz-dahi ke sath achi tarah bhunain.',
+              urScript: 'مٹن کو ادرک لہسن اور تلی پیاز دہی کے ساتھ اچھی طرح بھونیں۔',
+              timerSec: 420
+            },
+            {
+              en: 'Add quartered potatoes and water for shorba; simmer covered 20 minutes and finish with garam masala.',
+              ur: 'Aalu aur shorbay ka pani daal kar 20 minute pakayain aur garam masala chirak dain.',
+              urScript: 'آلو اور شوربے کا پانی ڈال کر بیس منٹ پکائیں اور گرم مصالحہ چھڑک دیں۔',
+              timerSec: 1200
+            }
+          ]
+        },
+        {
+          id: 'lahori-paya',
+          title: 'Lahori Mutton Paya',
+          titleUr: 'لاہوری مٹن پائے',
+          category: 'slow',
+          categoryLabel: 'SLOW-COOKED CLASSICS',
+          desc: 'Overnight slow-simmered collagen-rich mutton trotters in golden spiced broth, served with kulcha.',
+          descUr: 'رات بھر ہلکی آنچ پر پکے ہوئے گاڑھے شوربے والے لاہوری پائے، خمیری کلچے کے ساتھ۔',
+          rating: '4.8',
+          prepTime: '20 min',
+          cookTime: '3h 30m',
+          baseServings: 6,
+          artType: 'nihari',
+          ingredients: [
+            { qty: 6, unit: 'pcs', item: 'Cleaned mutton trotters (paye)' },
+            { qty: 2, unit: 'tbsp', item: 'Desi ghee & ginger-garlic paste' },
+            { qty: 1.5, unit: 'tbsp', item: 'Whole garam masala & coriander' }
+          ],
+          steps: [
+            {
+              en: 'Saute onions, ginger-garlic, and spices in ghee, then sear the mutton paye for 10 minutes.',
+              ur: 'Ghee mein pyaaz, adrak lehsan aur masalay bhun kar paye ko 10 minute bhunain.',
+              urScript: 'گھی میں پیاز، ادرک لہسن اور مصالحے بھون کر پائے کو دس منٹ بھونیں۔',
+              timerSec: 600
+            },
+            {
+              en: 'Add ample water and slow-simmer 3 hours until the broth turns rich, glossy, and silky.',
+              ur: 'Pani daal kar 3 ghantay halki aanch par pakayain jab tak garha aur lazeez shorba ban jaye.',
+              urScript: 'پانی ڈال کر تین گھنٹے ہلکی آنچ پر پکائیں جب تک گاڑھا اور لذیذ شوربہ بن جائے۔',
+              timerSec: 1800
+            }
+          ]
+        },
+        {
+          id: 'gajar-halwa',
+          title: 'Winter Gajar ka Halwa',
+          titleUr: 'گاجر کا حلوہ',
+          category: 'dessert',
+          categoryLabel: 'DESSERTS & CHAI',
+          desc: 'Sweet red winter carrots slow-reduced in full-cream milk, desi ghee, khoya & toasted almonds.',
+          descUr: 'سردیوں کی لال گاجر، خالص کھوئے، دیسی گھی اور بادام پستے سے بنا گرما گرم گاجر کا حلوہ۔',
+          rating: '4.9',
+          prepTime: '20 min',
+          cookTime: '45 min',
+          baseServings: 6,
+          artType: 'halwa',
+          ingredients: [
+            { qty: 1, unit: 'kg', item: 'Grated red winter carrots' },
+            { qty: 500, unit: 'ml', item: 'Full-fat milk & 150g khoya' },
+            { qty: 4, unit: 'tbsp', item: 'Desi ghee, cardamom & almonds' }
+          ],
+          steps: [
+            {
+              en: 'Cook grated carrots in full-fat milk and crushed cardamom until all milk reduces.',
+              ur: 'Kaddo kash gajar ko doodh aur ilaichi ke sath pakayain jab tak doodh khushk ho jaye.',
+              urScript: 'کدوکش گاجر کو دودھ اور الائچی کے ساتھ پکائیں جب تک دودھ خشک ہو جائے۔',
+              timerSec: 1200
+            },
+            {
+              en: 'Bhunofy in desi ghee with sugar until glossy, fold in crumbled khoya & toasted almonds.',
+              ur: 'Desi ghee aur cheeni daal kar bhunain, phir khoya aur badam shamil karain.',
+              urScript: 'دیسی گھی اور چینی ڈال کر بھونیں، پھر کھویا اور بادام شامل کریں۔',
+              timerSec: 420
+            }
+          ]
+        }
+      ];
+
+      /* ----------------------------------------------------------
+         2. REALISTIC ANIMATED DISH ILLUSTRATIONS (NO BROKEN IMAGES)
+         ---------------------------------------------------------- */
+      function getRealisticDishArt(type) {
+        const arts = {
+          karahi: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <defs>
+                <radialGradient id="kGravy" cx="45%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#fb923c"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/>
+                </radialGradient>
+                <linearGradient id="kWok" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#57534e"/><stop offset="50%" stop-color="#292524"/><stop offset="100%" stop-color="#0c0a09"/>
+                </linearGradient>
+              </defs>
+              <!-- Rising Steam -->
+              <path class="dish-steam" d="M52 34 C48 25, 57 19, 53 10" fill="none" stroke="rgba(254,243,199,0.7)" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="dish-steam dish-steam-2" d="M72 30 C68 20, 77 14, 73 5" fill="none" stroke="rgba(251,191,36,0.75)" stroke-width="2.4" stroke-linecap="round"/>
+              <path class="dish-steam dish-steam-3" d="M90 34 C86 25, 95 19, 91 10" fill="none" stroke="rgba(254,243,199,0.65)" stroke-width="2" stroke-linecap="round"/>
+              <!-- Wok Handles -->
+              <path d="M18 58 C10 56, 10 66, 20 66" fill="none" stroke="#a8a29e" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M122 58 C130 56, 130 66, 120 66" fill="none" stroke="#a8a29e" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Iron Karahi Body -->
+              <path d="M20 58 H120 C118 92, 95 104, 70 104 C45 104, 22 92, 20 58 Z" fill="url(#kWok)" stroke="#78716c" stroke-width="2"/>
+              <ellipse cx="70" cy="58" rx="50" ry="18" fill="#1c1917" stroke="#f59e0b" stroke-width="1.6"/>
+              <!-- Glossy Masala Gravy -->
+              <ellipse cx="70" cy="58" rx="44" ry="14.5" fill="url(#kGravy)"/>
+              <!-- Chicken & Tomato Chunks -->
+              <ellipse cx="52" cy="56" rx="9" ry="5" fill="#fde68a" opacity="0.85"/>
+              <ellipse cx="83" cy="60" rx="10" ry="5.5" fill="#fef3c7" opacity="0.82"/>
+              <circle cx="68" cy="54" r="5" fill="#ef4444"/>
+              <circle cx="66" cy="52" r="1.6" fill="#fca5a5"/>
+              <!-- Sizzling Oil Bubbles & Garnish -->
+              <circle class="dish-sizzle" cx="44" cy="62" r="2.2" fill="#fbbf24"/>
+              <circle class="dish-sizzle dish-sizzle-2" cx="95" cy="55" r="2" fill="#fde047"/>
+              <path d="M62 59 L74 53 M72 62 L81 58" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse cx="58" cy="62" rx="4" ry="1.8" transform="rotate(-25 58 62)" fill="#22c55e"/>
+              <ellipse cx="89" cy="62" rx="3.8" ry="1.7" transform="rotate(20 89 62)" fill="#4ade80"/>
+            </svg>`,
+          biryani: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <defs>
+                <linearGradient id="bHandi" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fbbf24"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+                </linearGradient>
+              </defs>
+              <path class="dish-steam" d="M55 34 C51 24, 60 18, 56 9" fill="none" stroke="rgba(254,243,199,0.7)" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="dish-steam dish-steam-2" d="M78 31 C74 21, 83 15, 79 6" fill="none" stroke="rgba(251,191,36,0.8)" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Copper Handi -->
+              <path d="M24 58 H116 V74 C116 94, 96 105, 70 105 C44 105, 24 94, 24 74 Z" fill="url(#bHandi)" stroke="#fde68a" stroke-width="1.8"/>
+              <!-- Basmati Rice Mound -->
+              <ellipse cx="70" cy="57" rx="46" ry="16" fill="#fef9c3"/>
+              <path d="M28 56 Q70 36 112 56 Z" fill="#fef08a"/>
+              <!-- Saffron & Masala Streaks -->
+              <path d="M44 52 Q58 44 74 50" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+              <path d="M68 55 Q84 48 98 54" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+              <!-- Mutton / Potato / Mint Garnish -->
+              <circle cx="56" cy="56" r="4.5" fill="#9a3412"/>
+              <circle cx="84" cy="54" r="4" fill="#fbbf24"/>
+              <ellipse cx="70" cy="48" rx="4.5" ry="2.2" fill="#22c55e"/>
+              <circle class="dish-sizzle" cx="48" cy="48" r="1.8" fill="#fbbf24"/>
+              <circle class="dish-sizzle dish-sizzle-2" cx="92" cy="49" r="1.8" fill="#fde047"/>
+            </svg>`,
+          kabab: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <defs>
+                <radialGradient id="cPatty" cx="42%" cy="38%" r="60%">
+                  <stop offset="0%" stop-color="#9a3412"/><stop offset="65%" stop-color="#5c1d0c"/><stop offset="100%" stop-color="#290f07"/>
+                </radialGradient>
+              </defs>
+              <path class="dish-steam" d="M56 36 C52 27, 61 21, 57 12" fill="none" stroke="rgba(254,243,199,0.65)" stroke-width="2" stroke-linecap="round"/>
+              <path class="dish-steam dish-steam-2" d="M84 36 C80 27, 89 21, 85 12" fill="none" stroke="rgba(251,191,36,0.7)" stroke-width="2" stroke-linecap="round"/>
+              <!-- Dark Tawa Plate -->
+              <ellipse cx="70" cy="76" rx="54" ry="24" fill="#1c1917" stroke="#57534e" stroke-width="2.5"/>
+              <!-- Two Rustic Chapli Kababs -->
+              <ellipse cx="52" cy="72" rx="24" ry="14" fill="url(#cPatty)" stroke="#b45309" stroke-width="1.2"/>
+              <ellipse cx="88" cy="76" rx="23" ry="13.5" fill="url(#cPatty)" stroke="#b45309" stroke-width="1.2"/>
+              <!-- Signature Seared Tomato Slices -->
+              <ellipse cx="52" cy="71" rx="8.5" ry="5.5" fill="#dc2626"/>
+              <ellipse cx="52" cy="71" rx="5" ry="3" fill="#fca5a5" opacity="0.55"/>
+              <ellipse cx="88" cy="75" rx="8" ry="5" fill="#dc2626"/>
+              <!-- Anardana & Sizzle Sparks -->
+              <circle cx="40" cy="74" r="1.6" fill="#fde047"/>
+              <circle cx="98" cy="72" r="1.6" fill="#fde047"/>
+              <circle class="dish-sizzle" cx="68" cy="64" r="2.2" fill="#f59e0b"/>
+              <circle class="dish-sizzle dish-sizzle-2" cx="105" cy="68" r="2" fill="#ef4444"/>
+            </svg>`,
+          nihari: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <defs>
+                <radialGradient id="nGravy" cx="48%" cy="42%" r="58%">
+                  <stop offset="0%" stop-color="#ea580c"/><stop offset="60%" stop-color="#9a3412"/><stop offset="100%" stop-color="#451a03"/>
+                </radialGradient>
+              </defs>
+              <path class="dish-steam" d="M58 34 C54 24, 63 18, 59 9" fill="none" stroke="rgba(254,243,199,0.7)" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="dish-steam dish-steam-2" d="M82 32 C78 22, 87 16, 83 7" fill="none" stroke="rgba(251,191,36,0.75)" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Ceramic Bowl -->
+              <path d="M22 56 H118 C114 90, 94 104, 70 104 C46 104, 26 90, 22 56 Z" fill="#292524" stroke="#f59e0b" stroke-width="2"/>
+              <ellipse cx="70" cy="56" rx="48" ry="16" fill="url(#nGravy)"/>
+              <!-- Red Tarri Sheen -->
+              <ellipse cx="70" cy="56" rx="34" ry="10" fill="none" stroke="#ef4444" stroke-width="2.5" opacity="0.8"/>
+              <!-- Shank & Marrow Bone -->
+              <ellipse cx="64" cy="56" rx="13" ry="7" fill="#7c2d12" stroke="#d97706" stroke-width="1"/>
+              <circle cx="84" cy="55" r="5" fill="#fef3c7"/>
+              <circle cx="84" cy="55" r="2.2" fill="#b45309"/>
+              <!-- Ginger Juliennes & Lemon -->
+              <path d="M56 53 L68 58 M62 51 L72 55" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round"/>
+              <circle class="dish-sizzle" cx="46" cy="58" r="2" fill="#fbbf24"/>
+            </svg>`,
+          dal: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <defs>
+                <radialGradient id="dCream" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#92400e"/><stop offset="70%" stop-color="#451a03"/><stop offset="100%" stop-color="#1c0f0a"/>
+                </radialGradient>
+              </defs>
+              <path class="dish-steam" d="M60 34 C56 24, 65 18, 61 9" fill="none" stroke="rgba(254,243,199,0.68)" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="dish-steam dish-steam-2" d="M80 32 C76 22, 85 16, 81 7" fill="none" stroke="rgba(251,191,36,0.75)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M24 58 H116 C112 90, 94 103, 70 103 C46 103, 28 90, 24 58 Z" fill="#b45309" stroke="#fbbf24" stroke-width="2"/>
+              <ellipse cx="70" cy="58" rx="46" ry="15" fill="url(#dCream)"/>
+              <!-- Cream Swirl & Butter Cube -->
+              <path d="M46 58 Q65 48 84 58 Q70 67 54 60" fill="none" stroke="#fffbeb" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+              <rect x="65" y="51" width="11" height="8" rx="2" fill="#fde047"/>
+              <ellipse cx="86" cy="54" rx="4" ry="2" fill="#22c55e"/>
+            </svg>`,
+          sajji: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <path class="dish-steam" d="M60 32 C56 22, 65 16, 61 7" fill="none" stroke="rgba(254,243,199,0.68)" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Platter with Pulao -->
+              <ellipse cx="70" cy="80" rx="54" ry="22" fill="#292524" stroke="#f59e0b" stroke-width="2"/>
+              <ellipse cx="70" cy="76" rx="44" ry="15" fill="#fef08a"/>
+              <!-- Roasted Sajji Chicken -->
+              <ellipse cx="70" cy="65" rx="26" ry="15" fill="#b45309" stroke="#fbbf24" stroke-width="1.4"/>
+              <ellipse cx="64" cy="60" rx="12" ry="6" fill="#f59e0b" opacity="0.55"/>
+              <circle cx="94" cy="70" r="6" fill="#facc15"/>
+              <circle class="dish-sizzle" cx="50" cy="68" r="2" fill="#ef4444"/>
+            </svg>`,
+          shahi: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <ellipse cx="70" cy="84" rx="52" ry="18" fill="#1c1917" stroke="#fbbf24" stroke-width="2"/>
+              <ellipse cx="70" cy="80" rx="42" ry="12" fill="#fef3c7"/>
+              <!-- Golden Fried Bread Triangles -->
+              <polygon points="36,80 58,48 76,80" fill="#d97706" stroke="#fde047" stroke-width="1.8"/>
+              <polygon points="62,82 84,46 104,82" fill="#f59e0b" stroke="#fef08a" stroke-width="1.8"/>
+              <!-- Saffron & Pistachio Garnish -->
+              <circle cx="58" cy="66" r="2.5" fill="#22c55e"/><circle cx="84" cy="65" r="2.5" fill="#22c55e"/>
+              <circle cx="72" cy="72" r="2" fill="#ef4444"/>
+              <circle class="dish-sizzle" cx="62" cy="56" r="2" fill="#fef08a"/>
+            </svg>`,
+          chai: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <path class="dish-steam" d="M60 36 C56 26, 65 20, 61 11" fill="none" stroke="rgba(254,243,199,0.75)" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="dish-steam dish-steam-2" d="M76 34 C72 24, 81 18, 77 9" fill="none" stroke="rgba(251,191,36,0.8)" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="70" cy="94" rx="34" ry="8" fill="#78350f" stroke="#f59e0b" stroke-width="1.5"/>
+              <path d="M44 48 H94 V76 C94 87, 84 93, 69 93 C54 93, 44 87, 44 76 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <path d="M94 56 C106 56, 106 74, 94 74" fill="none" stroke="#fef3c7" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="69" cy="48" rx="25" ry="7" fill="#b45309"/>
+              <ellipse cx="69" cy="48" rx="16" ry="4" fill="#d97706"/>
+              <ellipse cx="66" cy="48" rx="3.2" ry="1.8" fill="#84cc16"/>
+            </svg>`,
+          haleem: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <path class="dish-steam" d="M58 34 C54 24, 63 18, 59 9" fill="none" stroke="rgba(254,243,199,0.7)" stroke-width="2.2" stroke-linecap="round"/>
+              <path class="dish-steam dish-steam-2" d="M80 32 C76 22, 85 16, 81 7" fill="none" stroke="rgba(251,191,36,0.75)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M22 58 H118 C114 92, 94 104, 70 104 C46 104, 26 92, 22 58 Z" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+              <ellipse cx="70" cy="58" rx="48" ry="16" fill="#eab308"/>
+              <ellipse cx="70" cy="58" rx="36" ry="10" fill="#ca8a04"/>
+              <path d="M46 56 Q60 50 74 56 M66 61 Q82 55 94 60" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="88" cy="55" r="5" fill="#facc15"/>
+              <path d="M62 54 L72 59" stroke="#fef9c3" stroke-width="1.6" stroke-linecap="round"/>
+              <circle class="dish-sizzle" cx="52" cy="60" r="2" fill="#ef4444"/>
+            </svg>`,
+          seekh: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <path class="dish-steam" d="M56 32 C52 22, 61 16, 57 7" fill="none" stroke="rgba(254,243,199,0.68)" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="70" cy="78" rx="54" ry="22" fill="#1c1917" stroke="#f59e0b" stroke-width="2"/>
+              <line x1="26" y1="62" x2="112" y2="86" stroke="#a8a29e" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="30" y1="78" x2="114" y2="62" stroke="#a8a29e" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="40" y="61" width="52" height="11" rx="5.5" transform="rotate(15 40 61)" fill="#9a3412" stroke="#d97706" stroke-width="1.2"/>
+              <rect x="44" y="72" width="52" height="11" rx="5.5" transform="rotate(-10 44 72)" fill="#7c2d12" stroke="#d97706" stroke-width="1.2"/>
+              <circle class="dish-sizzle" cx="62" cy="66" r="2.2" fill="#fbbf24"/>
+              <circle class="dish-sizzle dish-sizzle-2" cx="86" cy="75" r="2.2" fill="#ef4444"/>
+            </svg>`,
+          bunkabab: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <path class="dish-steam" d="M68 28 C64 20, 73 14, 69 6" fill="none" stroke="rgba(254,243,199,0.65)" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="70" cy="90" rx="48" ry="12" fill="#1c1917" stroke="#57534e" stroke-width="2"/>
+              <path d="M36 74 H104 V82 C104 88, 92 91, 70 91 C48 91, 36 88, 36 82 Z" fill="#d97706"/>
+              <rect x="33" y="64" width="74" height="10" rx="5" fill="#7c2d12" stroke="#fbbf24" stroke-width="1"/>
+              <path d="M36 62 Q70 57 104 62" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+              <path d="M36 58 C36 38, 104 38, 104 58 Z" fill="#f59e0b" stroke="#fde68a" stroke-width="1.5"/>
+              <circle cx="58" cy="48" r="1.5" fill="#fef3c7"/><circle cx="72" cy="45" r="1.5" fill="#fef3c7"/><circle cx="84" cy="50" r="1.5" fill="#fef3c7"/>
+            </svg>`,
+          saag: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <path class="dish-steam" d="M60 34 C56 24, 65 18, 61 9" fill="none" stroke="rgba(254,243,199,0.7)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M24 58 H116 C112 90, 94 103, 70 103 C46 103, 28 90, 24 58 Z" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
+              <ellipse cx="70" cy="58" rx="46" ry="15" fill="#15803d"/>
+              <ellipse cx="70" cy="57" rx="34" ry="10" fill="#166534"/>
+              <rect x="61" y="49" width="18" height="11" rx="3" fill="#fffbeb" stroke="#fde047" stroke-width="1.2"/>
+              <circle class="dish-sizzle" cx="50" cy="58" r="2" fill="#fde047"/>
+            </svg>`,
+          pulao: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <path class="dish-steam" d="M60 32 C56 22, 65 16, 61 7" fill="none" stroke="rgba(254,243,199,0.7)" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="70" cy="80" rx="52" ry="20" fill="#292524" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M24 76 Q70 44 116 76 Z" fill="#fde68a"/>
+              <path d="M48 64 L66 56 M72 66 L90 58" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="62" cy="66" r="2.2" fill="#78350f"/><circle cx="78" cy="64" r="2.2" fill="#78350f"/>
+            </svg>`,
+          halwa: `
+            <svg viewBox="0 0 140 120" class="w-32 h-28 drop-shadow-[0_14px_18px_rgba(0,0,0,0.7)]">
+              <path class="dish-steam" d="M62 34 C58 24, 67 18, 63 9" fill="none" stroke="rgba(254,243,199,0.7)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M26 62 H114 C110 92, 92 103, 70 103 C48 103, 30 92, 26 62 Z" fill="#292524" stroke="#fbbf24" stroke-width="2"/>
+              <path d="M30 62 Q70 42 110 62 Z" fill="#ea580c"/>
+              <circle cx="58" cy="56" r="4" fill="#fef3c7"/><circle cx="76" cy="54" r="3.5" fill="#fef3c7"/>
+              <ellipse cx="68" cy="58" rx="3.5" ry="2" fill="#22c55e"/>
+              <circle class="dish-sizzle" cx="50" cy="59" r="2" fill="#fbbf24"/>
+            </svg>`
+        };
+        return arts[type] || arts.karahi;
+      }
+
+      /* ----------------------------------------------------------
+         3. STATE, FAVORITES & CHEF GREETING
+         ---------------------------------------------------------- */
+      let lang = 'en'; // 'en' | 'urScript'
+      let activeCategory = 'all';
+      let showFavoritesOnly = false;
+      let searchQuery = '';
+      let favorites = new Set(JSON.parse(localStorage.getItem('zaiqa_favorites') || '["lahori-karahi","sindhi-biryani"]'));
+
+      const storedChef = (localStorage.getItem('chefName') || '').trim();
+      document.getElementById('chef-greeting-text').textContent = storedChef ? `Salam, ${storedChef}` : 'Salam, Chef';
+
+      function updateFavCounter() {
+        document.getElementById('fav-count').textContent = favorites.size;
+        localStorage.setItem('zaiqa_favorites', JSON.stringify([...favorites]));
+      }
+
+      /* ----------------------------------------------------------
+         4. SUBTLE LIVE CANVAS BACKGROUND (EMBERS & SPICES)
+         ---------------------------------------------------------- */
+      const canvas = document.getElementById('zaiqa-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = (canvas.width = window.innerWidth);
+      let H = (canvas.height = window.innerHeight);
+      let animTime = 0;
+
+      window.addEventListener('resize', () => {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      });
+
+      const embers = Array.from({ length: 30 }, () => ({
+        x: Math.random() * W,
+        y: H - Math.random() * H * 0.5,
+        vy: -0.45 - Math.random() * 1.0,
+        r: 1 + Math.random() * 2,
+        life: Math.random(),
+        color: Math.random() > 0.35 ? '#fbbf24' : '#ef4444'
+      }));
+
+      function renderCanvas() {
+        requestAnimationFrame(renderCanvas);
+        animTime += 1;
+        ctx.clearRect(0, 0, W, H);
+        embers.forEach((em) => {
+          em.y += em.vy;
+          em.x += Math.sin(animTime * 0.04 + em.y * 0.02) * 0.3;
+          em.life -= 0.006;
+          if (em.life <= 0 || em.y < H * 0.2) {
+            em.x = Math.random() * W;
+            em.y = H - Math.random() * 30;
+            em.life = 0.7 + Math.random() * 0.3;
+          }
+          ctx.save();
+          ctx.globalAlpha = em.life * 0.7;
+          ctx.fillStyle = em.color;
+          ctx.shadowColor = em.color;
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+      renderCanvas();
+
+      /* ----------------------------------------------------------
+         5. ANIMATED CHEF AVATAR & VOICE ENGINE (ENGLISH / URDU)
+         ---------------------------------------------------------- */
+      const CHEF_SVG_HTML = `
+        <svg viewBox="0 0 200 200" class="w-full h-full" aria-label="Chef Ustad Tariq">
+          <g class="chef-head-group">
+            <path d="M62 66 C48 64, 48 44, 64 41 C68 24, 90 19, 100 26 C110 19, 132 24, 136 41 C152 44, 152 64, 138 66 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+            <rect x="64" y="64" width="72" height="14" rx="4" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+            <circle cx="100" cy="96" r="28" fill="#d99b66" stroke="#92400e" stroke-width="2"/>
+            <g class="chef-eye-lid">
+              <circle cx="89" cy="91" r="3.4" fill="#1c1917"/><circle cx="111" cy="91" r="3.4" fill="#1c1917"/>
+              <circle cx="90" cy="90" r="1.1" fill="#ffffff"/><circle cx="112" cy="90" r="1.1" fill="#ffffff"/>
+            </g>
+            <path d="M84 102 Q92 97 100 101 Q108 97 116 102 Q108 106 100 103 Q92 106 84 102 Z" fill="#292524"/>
+            <path class="chef-mouth-smile" d="M92 108 Q100 114 108 108" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse class="chef-mouth-open" cx="100" cy="109" rx="6.5" ry="5" fill="#7f1d1d" stroke="#fca5a5" stroke-width="1"/>
+          </g>
+          <g class="chef-body-breathe">
+            <path d="M56 184 C56 146, 72 130, 100 130 C128 130, 144 146, 144 184 Z" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+            <path d="M86 130 L100 148 L114 130 Z" fill="#ef4444"/>
+          </g>
+        </svg>
+      `;
+      const modalChefBox = document.getElementById('modal-chef-avatar-box');
+      modalChefBox.innerHTML = CHEF_SVG_HTML;
+
+      const ChefGuide = {
+        recipe: RECIPES[0],
+        stepIdx: 0,
+        isSpeaking: false,
+        autoWalk: false,
+
+        getStepText(step) {
+          return lang === 'urScript' ? (step.urScript || step.ur) : step.en;
+        },
+
+        setSpeakingUI(speaking) {
+          this.isSpeaking = speaking;
+          modalChefBox.classList.toggle('chef-speaking', speaking);
+          document.getElementById('modal-btn-play').textContent = speaking ? '⏸ Stop' : '▶ Speak Step';
+        },
+
+        updateSubtitles() {
+          const step = this.recipe.steps[this.stepIdx];
+          const text = this.getStepText(step);
+          const isRtl = lang === 'urScript';
+          document.getElementById('modal-step-indicator').textContent = `Step ${this.stepIdx + 1} of ${this.recipe.steps.length}`;
+          const modalSub = document.getElementById('modal-chef-subtitle');
+          modalSub.textContent = text;
+          modalSub.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+        },
+
+        currentAudio: null,
+        blobCache: new Map(),
+
+        buildTtsUrl(text, targetLang) {
+          const ttsLang = targetLang === 'urScript' || targetLang === 'ur' ? 'ur' : 'en';
+          return `/api/tts?lang=${ttsLang}&text=${encodeURIComponent(text)}`;
+        },
+
+        prefetchStep(text, targetLang) {
+          const url = this.buildTtsUrl(text, targetLang);
+          if (this.blobCache.has(url)) return Promise.resolve(this.blobCache.get(url));
+          return fetch(url)
+            .then((res) => (res.ok ? res.blob() : null))
+            .then((blob) => {
+              if (!blob) return null;
+              const objUrl = URL.createObjectURL(blob);
+              this.blobCache.set(url, objUrl);
+              return objUrl;
+            })
+            .catch(() => null);
+        },
+
+        prefetchRecipe(recipe) {
+          if (!recipe || !recipe.steps) return;
+          recipe.steps.forEach((st) => {
+            const txt = this.getStepSpeechText(st);
+            this.prefetchStep(txt, lang);
+          });
+        },
+
+        hasNativeUrduVoice() {
+          if (!('speechSynthesis' in window)) return false;
+          return window.speechSynthesis.getVoices().some((v) => /^(ur|hi)/i.test(v.lang));
+        },
+
+        getStepSpeechText(step) {
+          return lang === 'urScript' ? (step.urScript || step.ur) : step.en;
+        },
+
+        pickMaleVoice(targetLang) {
+          if (!('speechSynthesis' in window)) return null;
+          const voices = window.speechSynthesis.getVoices();
+          if (!voices.length) return null;
+          const isMale = (name) => /(male|david|mark|george|daniel|alex|james|rishi|asad|salman|uzair|guy|andrew|ryan|thomas|oliver)/i.test(name);
+          const isFemale = (name) => /(female|zira|hazel|samantha|victoria|karen|aria|jenny|libby|uzma|sara|neerja|swara|heera)/i.test(name);
+          return (
+            voices.find((v) => /^en/i.test(v.lang) && isMale(v.name)) ||
+            voices.find((v) => /^en/i.test(v.lang) && !isFemale(v.name)) ||
+            voices[0]
+          );
+        },
+
+        stopAudioOnly() {
+          if (this.currentAudio) {
+            this.currentAudio.pause();
+            this.currentAudio = null;
+          }
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        },
+
+        speakText(text, targetLang = lang, onDone = null) {
+          this.stopAudioOnly();
+          const ttsLang = targetLang === 'urScript' || targetLang === 'ur' ? 'ur' : 'en';
+          const url = `/api/tts?lang=${ttsLang}&text=${encodeURIComponent(text)}`;
+          const audio = new Audio(url);
+          this.currentAudio = audio;
+          audio.onplay = () => this.setSpeakingUI(true);
+          audio.onended = () => {
+            this.setSpeakingUI(false);
+            if (typeof onDone === 'function') onDone();
+          };
+          audio.onerror = () => {
+            this.setSpeakingUI(false);
+            if (typeof onDone === 'function') onDone();
+          };
+          audio.play().catch(() => this.setSpeakingUI(false));
+        },
+
+        welcomeBilingual() {
+          this.stopAudioOnly();
+          this.speakText(
+            'Welcome to FlameCraft Kitchen! Choose any Pakistani dish and cook with me.',
+            'en',
+            () => {
+              this.speakText(
+                'فلیم کرافٹ کچن میں خوش آمدید! کوئی بھی پاکستانی ڈش منتخب کریں اور میرے ساتھ پکائیں۔',
+                'urScript'
+              );
+            }
+          );
+        },
+
+        speakCurrentStep() {
+          this.updateSubtitles();
+          const step = this.recipe.steps[this.stepIdx];
+          const speechText = this.getStepSpeechText(step);
+          const ttsLang = lang === 'urScript' ? 'ur' : 'en';
+
+          this.stopAudioOnly();
+          const rawUrl = this.buildTtsUrl(speechText, lang);
+          const playSrc = this.blobCache.get(rawUrl) || rawUrl;
+          const audio = new Audio(playSrc);
+          this.currentAudio = audio;
+          this.setSpeakingUI(true); // Instant visual feedback on click
+
+          const finishStep = () => {
+            this.setSpeakingUI(false);
+            if (this.autoWalk && this.stepIdx < this.recipe.steps.length - 1) {
+              this.stepIdx++;
+              highlightActiveModalStep();
+              this.speakCurrentStep();
+            } else if (this.autoWalk) {
+              this.autoWalk = false;
+              document.getElementById('modal-btn-auto').textContent = '🔊 Read All Steps';
+            }
+          };
+
+          audio.onplay = () => this.setSpeakingUI(true);
+          audio.onended = finishStep;
+          audio.onerror = () => {
+            // Fallback to browser speechSynthesis if offline
+            if (!('speechSynthesis' in window)) {
+              finishStep();
+              return;
+            }
+            const fallbackText = lang === 'urScript'
+              ? (this.hasNativeUrduVoice() ? (step.urScript || step.ur) : step.ur)
+              : step.en;
+            const utter = new SpeechSynthesisUtterance(fallbackText);
+            const voice = this.pickMaleVoice(lang);
+            if (voice) utter.voice = voice;
+            utter.rate = 0.94;
+            utter.pitch = 0.85;
+            utter.onstart = () => this.setSpeakingUI(true);
+            utter.onend = finishStep;
+            utter.onerror = () => this.setSpeakingUI(false);
+            window.speechSynthesis.speak(utter);
+          };
+
+          audio.play().catch(() => this.setSpeakingUI(false));
+        },
+
+        readAllSteps() {
+          this.autoWalk = true;
+          this.stepIdx = 0;
+          document.getElementById('modal-btn-auto').textContent = '⏹ Stop All Steps';
+          highlightActiveModalStep();
+          this.speakCurrentStep();
+        },
+
+        stop() {
+          this.autoWalk = false;
+          document.getElementById('modal-btn-auto').textContent = '🔊 Read All Steps';
+          this.stopAudioOnly();
+          this.setSpeakingUI(false);
+        }
+      };
+
+      document.getElementById('hero-voice-btn').addEventListener('click', () => {
+        ChefGuide.welcomeBilingual();
+      });
+
+      /* ----------------------------------------------------------
+         6. RENDER 4-COLUMN PRODUCT-STYLE PAKISTANI DISH CARDS
+         ---------------------------------------------------------- */
+      const recipesGrid = document.getElementById('recipes-grid');
+
+      function renderRecipes() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = RECIPES.filter((r) => {
+          if (activeCategory !== 'all' && r.category !== activeCategory) return false;
+          if (showFavoritesOnly && !favorites.has(r.id)) return false;
+          if (q) {
+            const stepsHay = r.steps.map((s) => `${s.en} ${s.ur} ${s.urScript || ''}`).join(' ');
+            const hay = `${r.title} ${r.titleUr || ''} ${r.categoryLabel} ${r.desc} ${r.descUr} ${r.cookTime} ${r.ingredients.map((i) => i.item).join(' ')} ${stepsHay}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('results-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'dish' : 'dishes'}`;
+
+        if (filtered.length === 0) {
+          recipesGrid.innerHTML = `
+            <div class="col-span-full glass-panel rounded-2xl p-10 text-center space-y-2">
+              <p class="font-serif text-2xl text-amber-200">No matching Pakistani dishes found</p>
+              <p class="text-xs text-amber-100/60">Try searching in English, Roman Urdu, or Urdu script.</p>
+            </div>`;
+          return;
+        }
+
+        recipesGrid.innerHTML = filtered.map((r) => {
+          const isFav = favorites.has(r.id);
+          const isRtl = lang === 'urScript';
+          const title = isRtl ? r.titleUr : r.title;
+          const desc = isRtl ? r.descUr : r.desc;
+
+          let matchedStepIdx = -1;
+          if (q) matchedStepIdx = r.steps.findIndex((s) => `${s.en} ${s.ur} ${s.urScript || ''}`.toLowerCase().includes(q));
+          const stepBadge = matchedStepIdx >= 0
+            ? `<span class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/25 text-amber-200 border border-amber-400/35">🔍 Step ${matchedStepIdx + 1}</span>`
+            : '';
+
+          const mediaHtml = `<img src="images/${r.id}.jpg" alt="${title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+               <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20 pointer-events-none"></div>`;
+
+          return `
+            <article class="product-card group glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <!-- Realistic Dish Photo / Animated Visual (matching user reference) -->
+                <div class="relative h-44 rounded-xl bg-gradient-to-b from-amber-500/10 via-black/25 to-transparent border border-amber-500/15 flex items-center justify-center mb-4 overflow-hidden">
+                  ${mediaHtml}
+                  ${stepBadge}
+                  <button type="button" data-fav="${r.id}" aria-label="Save favorite"
+                    class="fav-btn absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full flex items-center justify-center transition cursor-pointer backdrop-blur-md ${
+                      isFav ? 'bg-red-500/35 text-red-300 border border-red-400/50' : 'bg-black/55 text-amber-100/75 hover:text-red-300 border border-white/15'
+                    }">
+                    ${isFav ? '♥' : '♡'}
+                  </button>
+                </div>
+
+                <!-- Category Pill -->
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-amber-500/15 text-amber-400 border border-amber-400/25 mb-2">
+                  ${r.categoryLabel}
+                </span>
+
+                <!-- Dish Title -->
+                <h3 class="font-serif text-lg font-bold text-amber-50 leading-snug mb-1.5" dir="${isRtl ? 'rtl' : 'ltr'}">
+                  ${title}
+                </h3>
+
+                <!-- Description -->
+                <p class="text-xs text-amber-100/65 leading-relaxed line-clamp-2 mb-3" dir="${isRtl ? 'rtl' : 'ltr'}">
+                  ${desc}
+                </p>
+
+                <!-- Star Rating -->
+                <div class="flex items-center gap-1.5 text-xs mb-4">
+                  <span class="text-amber-400 tracking-tighter">★★★★★</span>
+                  <span class="text-amber-100/75 font-semibold">${r.rating}</span>
+                </div>
+              </div>
+
+              <!-- Bottom Row: Time + "+ Cook" Pill Button -->
+              <div class="flex items-center justify-between pt-3 border-t border-amber-500/15">
+                <div>
+                  <span class="font-serif text-lg font-bold text-amber-50">${r.cookTime}</span>
+                  <span class="text-[11px] text-amber-100/50">/prep ${r.prepTime}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-voice-card="${r.id}" title="Hear Recipe Steps"
+                    class="card-voice-btn w-8 h-8 rounded-full bg-white/5 hover:bg-amber-500/25 border border-amber-400/25 text-amber-300 flex items-center justify-center text-xs transition cursor-pointer">
+                    🔊
+                  </button>
+                  <button type="button" data-cook="${r.id}"
+                    class="cook-btn px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-600 text-stone-950 hover:brightness-110 shadow-md transition cursor-pointer">
+                    + Cook
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        recipesGrid.querySelectorAll('.fav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.fav;
+            if (favorites.has(id)) favorites.delete(id);
+            else favorites.add(id);
+            updateFavCounter();
+            renderRecipes();
+          });
+        });
+
+        recipesGrid.querySelectorAll('.card-voice-btn').forEach((btn) => {
+          btn.addEventListener('mouseenter', () => {
+            const rec = RECIPES.find((r) => r.id === btn.dataset.voiceCard);
+            if (rec) ChefGuide.prefetchRecipe(rec);
+          });
+          btn.addEventListener('click', () => {
+            const rec = RECIPES.find((r) => r.id === btn.dataset.voiceCard);
+            if (rec) {
+              openCookModal(rec);
+              ChefGuide.readAllSteps();
+            }
+          });
+        });
+
+        recipesGrid.querySelectorAll('.cook-btn').forEach((btn) => {
+          btn.addEventListener('mouseenter', () => {
+            const rec = RECIPES.find((r) => r.id === btn.dataset.cook);
+            if (rec) ChefGuide.prefetchRecipe(rec);
+          });
+          btn.addEventListener('click', () => {
+            const rec = RECIPES.find((r) => r.id === btn.dataset.cook);
+            if (rec) openCookModal(rec);
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------
+         7. COOK MODE MODAL: SCALER, CHECKLIST & INLINE TIMERS
+         ---------------------------------------------------------- */
+      const cookModal = document.getElementById('cook-modal');
+      let modalRecipe = RECIPES[0];
+      let modalScale = 1;
+      const stepTimers = {};
+
+      function playTimerChime() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ac = new AudioCtx();
+        const now = ac.currentTime;
+        [523.25, 659.25, 783.99].forEach((f, idx) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.frequency.setValueAtTime(f, now + idx * 0.12);
+          gain.gain.setValueAtTime(0.1, now + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 0.4);
+          osc.connect(gain); gain.connect(ac.destination);
+          osc.start(now + idx * 0.12); osc.stop(now + idx * 0.12 + 0.4);
+        });
+      }
+
+      function clearAllStepTimers() {
+        Object.values(stepTimers).forEach((t) => { if (t.intervalId) clearInterval(t.intervalId); });
+        for (const k of Object.keys(stepTimers)) delete stepTimers[k];
+      }
+
+      function formatSec(sec) {
+        return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      }
+
+      function formatScaledQty(qty, scale) {
+        const val = qty * scale;
+        return Number.isInteger(val) ? String(val) : val.toFixed(1).replace(/\.0$/, '');
+      }
+
+      function renderModalIngredients() {
+        document.getElementById('modal-servings-label').textContent = `Scaled for ${modalRecipe.baseServings * modalScale} servings`;
+        document.getElementById('modal-ingredients-list').innerHTML = modalRecipe.ingredients.map((ing) => `
+          <li>
+            <label class="flex items-center gap-2.5 text-xs text-amber-100/85 cursor-pointer select-none">
+              <input type="checkbox" class="prep-check w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+              <span class="transition"><strong class="text-amber-300">${formatScaledQty(ing.qty, modalScale)} ${ing.unit}</strong> ${ing.item}</span>
+            </label>
+          </li>
+        `).join('');
+        document.querySelectorAll('.prep-check').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            chk.nextElementSibling.classList.toggle('line-through', chk.checked);
+            chk.nextElementSibling.classList.toggle('opacity-45', chk.checked);
+          });
+        });
+      }
+
+      function renderModalSteps() {
+        const listEl = document.getElementById('modal-steps-list');
+        const isRtl = lang === 'urScript';
+        listEl.innerHTML = modalRecipe.steps.map((st, idx) => {
+          const isActive = idx === ChefGuide.stepIdx;
+          const text = ChefGuide.getStepText(st);
+          const timerHtml = st.timerSec > 0 ? `
+            <div class="mt-3 pt-2.5 border-t border-amber-500/15 flex items-center justify-between gap-2" onclick="event.stopPropagation()">
+              <span class="text-[11px] font-semibold text-amber-300">⏱ <span id="step-timer-disp-${idx}" class="font-mono text-sm font-bold text-amber-50">${formatSec(st.timerSec)}</span></span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-timer-toggle="${idx}" class="step-timer-toggle px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 cursor-pointer">Start</button>
+                <button type="button" data-timer-reset="${idx}" class="step-timer-reset px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/5 hover:bg-white/15 text-amber-200/75 cursor-pointer">Reset</button>
+              </div>
+            </div>` : '';
+
+          return `
+            <div data-step-card="${idx}" class="step-card rounded-2xl p-4 border transition cursor-pointer ${isActive ? 'bg-amber-500/15 border-amber-400/60' : 'bg-black/35 border-amber-500/15 hover:border-amber-400/35'}">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Step ${idx + 1}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-amber-50/90 leading-relaxed" dir="${isRtl ? 'rtl' : 'ltr'}">${text}</p>
+              ${timerHtml}
+            </div>`;
+        }).join('');
+
+        listEl.querySelectorAll('.step-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            ChefGuide.stepIdx = parseInt(card.dataset.stepCard, 10);
+            highlightActiveModalStep();
+            ChefGuide.speakCurrentStep();
+          });
+        });
+
+        listEl.querySelectorAll('.step-timer-toggle').forEach((btn) => {
+          const idx = parseInt(btn.dataset.timerToggle, 10);
+          if (!stepTimers[idx]) stepTimers[idx] = { remaining: modalRecipe.steps[idx].timerSec, intervalId: null, running: false };
+          btn.addEventListener('click', () => {
+            const state = stepTimers[idx];
+            const disp = document.getElementById(`step-timer-disp-${idx}`);
+            if (state.running) {
+              clearInterval(state.intervalId); state.running = false; btn.textContent = 'Resume';
+            } else {
+              state.running = true; btn.textContent = 'Pause';
+              state.intervalId = setInterval(() => {
+                if (state.remaining > 0) { state.remaining--; if (disp) disp.textContent = formatSec(state.remaining); }
+                else { clearInterval(state.intervalId); state.running = false; btn.textContent = 'Done!'; playTimerChime(); }
+              }, 1000);
+            }
+          });
+        });
+
+        listEl.querySelectorAll('.step-timer-reset').forEach((btn) => {
+          const idx = parseInt(btn.dataset.timerReset, 10);
+          btn.addEventListener('click', () => {
+            const state = stepTimers[idx];
+            if (state && state.intervalId) clearInterval(state.intervalId);
+            stepTimers[idx] = { remaining: modalRecipe.steps[idx].timerSec, intervalId: null, running: false };
+            const disp = document.getElementById(`step-timer-disp-${idx}`);
+            if (disp) disp.textContent = formatSec(modalRecipe.steps[idx].timerSec);
+            const tBtn = listEl.querySelector(`[data-timer-toggle="${idx}"]`);
+            if (tBtn) tBtn.textContent = 'Start';
+          });
+        });
+      }
+
+      function highlightActiveModalStep() {
+        document.querySelectorAll('#modal-steps-list .step-card').forEach((card) => {
+          const isActive = parseInt(card.dataset.stepCard, 10) === ChefGuide.stepIdx;
+          card.classList.toggle('bg-amber-500/15', isActive);
+          card.classList.toggle('border-amber-400/60', isActive);
+          card.classList.toggle('bg-black/35', !isActive);
+          card.classList.toggle('border-amber-500/15', !isActive);
+        });
+      }
+
+      function openCookModal(recipe) {
+        clearAllStepTimers();
+        modalRecipe = recipe;
+        modalScale = 1;
+        ChefGuide.recipe = recipe;
+        ChefGuide.stepIdx = 0;
+        document.getElementById('modal-category-badge').textContent = recipe.categoryLabel;
+        document.getElementById('modal-dish-title').textContent = lang === 'urScript' ? recipe.titleUr : recipe.title;
+        ChefGuide.updateSubtitles();
+        ChefGuide.prefetchRecipe(recipe);
+        renderModalIngredients();
+        renderModalSteps();
+        cookModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeCookModal() {
+        ChefGuide.stop();
+        clearAllStepTimers();
+        cookModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      document.getElementById('modal-close').addEventListener('click', closeCookModal);
+      cookModal.addEventListener('click', (e) => { if (e.target === cookModal) closeCookModal(); });
+
+      document.querySelectorAll('.scale-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modalScale = parseInt(btn.dataset.scale, 10);
+          document.querySelectorAll('.scale-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-amber-500', active);
+            b.classList.toggle('text-stone-950', active);
+            b.classList.toggle('text-amber-100/75', !active);
+          });
+          renderModalIngredients();
+        });
+      });
+
+      document.getElementById('modal-btn-play').addEventListener('click', () => {
+        if (ChefGuide.isSpeaking) ChefGuide.stop();
+        else ChefGuide.speakCurrentStep();
+      });
+
+      document.getElementById('modal-btn-auto').addEventListener('click', () => {
+        if (ChefGuide.autoWalk) ChefGuide.stop();
+        else ChefGuide.readAllSteps();
+      });
+
+      /* ----------------------------------------------------------
+         8. NAVBAR & CATEGORY CONTROLS
+         ---------------------------------------------------------- */
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderRecipes();
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lang = btn.dataset.lang;
+          document.querySelectorAll('.lang-btn').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.classList.toggle('bg-amber-500', active);
+            b.classList.toggle('text-stone-950', active);
+            b.classList.toggle('text-amber-100/75', !active);
+          });
+          ChefGuide.updateSubtitles();
+          renderRecipes();
+          if (!cookModal.classList.contains('hidden')) {
+            document.getElementById('modal-dish-title').textContent = lang === 'urScript' ? modalRecipe.titleUr : modalRecipe.title;
+            renderModalSteps();
+          }
+          if (ChefGuide.isSpeaking) ChefGuide.speakCurrentStep();
+        });
+      });
+
+      document.querySelectorAll('.cat-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeCategory = pill.dataset.cat;
+          document.querySelectorAll('.cat-pill').forEach((p) => {
+            const active = p === pill;
+            p.classList.toggle('active', active);
+            p.classList.toggle('bg-gradient-to-r', active);
+            p.classList.toggle('from-amber-500', active);
+            p.classList.toggle('to-orange-600', active);
+            p.classList.toggle('text-stone-950', active);
+            p.classList.toggle('font-bold', active);
+            p.classList.toggle('bg-white/5', !active);
+            p.classList.toggle('text-amber-100/85', !active);
+          });
+          renderRecipes();
+        });
+      });
+
+      const favFilterBtn = document.getElementById('fav-filter-btn');
+      favFilterBtn.addEventListener('click', () => {
+        showFavoritesOnly = !showFavoritesOnly;
+        favFilterBtn.classList.toggle('bg-red-500/25', showFavoritesOnly);
+        favFilterBtn.classList.toggle('border-red-400/50', showFavoritesOnly);
+        renderRecipes();
+      });
+
+      document.getElementById('btn-signout').addEventListener('click', () => {
+        ChefGuide.stop();
+        window.location.href = 'index.html';
+      });
+
+      /* Initialize */
+      if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+      updateFavCounter();
+      renderRecipes();
+    })();
+  </script>
+</body>
+</html>
